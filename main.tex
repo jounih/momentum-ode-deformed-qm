@@ -1,0 +1,1257 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,titlesec,caption,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=0.55in,vmargin=0.45in,columnsep=0.20in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Momentum-Space Differential Operators for Hyperbolic-Kinetic Quantum Mechanics: Parity-Factored Wronskians, Zero-Tunneling Eigenfunctions, Toda Spectral Bijections, and Higher-Fold Degeneracies},
+  pdfauthor={Jouni Helminen}
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{6.5pt plus 1.2pt minus 1pt}{2.8pt plus 0.6pt}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4.2pt plus 1.0pt minus 0.8pt}{1.8pt plus 0.4pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3.0pt}
+\setlist{topsep=1.2pt,itemsep=0.3pt,parsep=0pt,leftmargin=1.35em}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{2.8pt plus 0.8pt minus 0.6pt}%
+  \setlength{\belowdisplayskip}{2.8pt plus 0.8pt minus 0.6pt}%
+  \setlength{\abovedisplayshortskip}{1.5pt plus 0.6pt minus 0.6pt}%
+  \setlength{\belowdisplayshortskip}{1.5pt plus 0.6pt minus 0.6pt}%
+  \setlength{\textfloatsep}{4.4pt plus 1.0pt minus 1.0pt}%
+  \setlength{\dbltextfloatsep}{4.4pt plus 1.0pt minus 1.0pt}%
+  \setlength{\floatsep}{4.0pt plus 1.0pt minus 1.0pt}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\LGr}{\operatorname{LGr}}
+\newcommand{\PT}{\mathcal{PT}}
+\newcommand{\Id}{\mathbf{1}}
+
+\linespread{0.942}
+\begin{document}
+\raggedbottom
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\begin{center}
+  {\large\bfseries Momentum-Space Differential Operators for Hyperbolic-Kinetic Quantum Mechanics:\\[1.5pt]
+   Parity-Factored Wronskians, Zero-Tunneling Eigenfunctions, Toda Spectral Bijections,\\[1.5pt]
+   and Higher-Fold Degeneracies\par}
+  \vspace{5pt}
+  {\normalsize Jouni Helminen\par}
+  \vspace{1.5pt}
+  {\small\itshape Independent Researcher \quad (\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}})\par}
+  \vspace{1.5pt}
+  {\footnotesize December 8, 2026\par}
+\end{center}
+\vspace{2pt}
+\noindent\rule{\linewidth}{0.6pt}\vspace{4pt}
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small\noindent\textbf{Abstract.}\enspace
+Hyperbolic-kinetic quantum Hamiltonians $H_N = 2\cosh(\hat{p}) + W_N(\hat{x})$ with
+polynomial potentials $W_N$ act in position space as nonlocal complex-shift difference
+operators, yet under Fourier duality $\hat{x} = i\hbar\partial_p$ they collapse into
+local $N$-th order linear ordinary differential equations with super-exponentially
+confining potential $2\cosh(p)$. On the shift-operator domain $e^{|p|}\tilde\psi \in L^2(\R)$,
+their leading asymptotics select an $\lfloor N/2\rfloor$-dimensional strictly decaying
+subspace $V_+ \subset \C^N$ as $p \to +\infty$, organizing the non-perturbative spectral
+phenomena of $H_N$ across $N = 2,\dots,6, 8$ via operator theory, periodic Toda spectral
+theory, and exact WKB analysis. Exact parity-factored Wronskians explain why
+Sturm--Liouville non-degeneracy forbids parity breaking at $N=2$, whereas $N=4$ permits
+simultaneous even--odd vanishing, $N=6$ unlocks threefold degeneracies, and $N=8$ unlocks
+fourfold degeneracies. At $N=4$, projective $\Lambda^2(\C^4)$ compound-matrix shooting and
+QR reconstruction produce chiral single-well eigenstates verified directly against the
+complex-shift equation to $4.9\times 10^{-14}$--$1.2\times 10^{-13}$ that remain frozen
+under unitary evolution ($\Delta P_L = 2.9\times 10^{-15}$ over $t \in [0,2000]$) while
+detuning restores $99.8\%$--$99.9\%$ Rabi oscillations. Direct diagonalization of the
+$3\mathrm{D}$ $\mathrm{SU}(4)$ periodic Toda lattice establishes up to $13$-digit agreement
+($7$--$13$ digits across all $8/8$ symmetric crossings) alongside an asymmetric $H_3 \neq 0$
+zero-symmetry diabolical point certified by real-symmetric Berry holonomy $-1$. At higher
+orders, eliminating the $L^2(\R_+)$ oscillatory ray $\omega = +i$ via the shift-operator
+domain yields three twofold zero-width real bound states at $E=0$ for $N=5$, two $15$--$16$-digit
+threefold degeneracies at $N=6$ (even-sector Berry holonomy $-1$, three-well localization
+$99.61\%/98.83\%$), and an exact $N=8$ fourfold ground-state degeneracy
+$E_0^{(+)} = E_0^{(-)} = E_1^{(+)} = E_1^{(-)}$ ($\|B\|_F = 2.8\times 10^{-11}$, Hermite
+spread $3.1\times 10^{-8}$, dual even/odd Berry holonomies $-1$, four-well Wannier
+localization $94.98\%/98.68\%$). Finally, a direct $O(\hbar^2)$ difference-equation WKB
+correction sharpens all $N=4$ crossings by $4.1\times$--$159\times$, conformal Borel--Pad\'e
+tracks the leading singularity flip from real barrier bion $+2S_{\mathrm{inst}}$ to
+complex-momentum loop $-S_{\mathrm{loop}}$, and Chebyshev collision thresholds obey a
+universal $4N$ rational action conservation law across $N=4,6,8$ ($16, 24, 32$).
+\end{minipage}
+\end{center}
+\vspace{2pt}\noindent\rule{\linewidth}{0.6pt}\vspace{5pt}
+\end{@twocolumnfalse}
+}]
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Quantum Hamiltonians combining a hyperbolic kinetic term with a polynomial potential,
+\begin{equation}\label{eq:HN-def}
+  H_N = 2\cosh(\hat{p}) + W_N(\hat{x}), \qquad [\hat{x}, \hat{p}] = i\hbar,
+\end{equation}
+exhibit non-perturbative spectral behavior forbidden in standard second-order Schr\"odinger
+mechanics. Operator-theoretic foundations for hyperbolic-kinetic difference operators with
+exponential mirror-curve potentials—including self-adjointness, spectral discreteness, and
+trace-class resolvents—were established in~\cite{KashaevMarino2016,LaptevSchimmerTakhtajan2016}.
+Studying the polynomial family~\eqref{eq:HN-def}, Grassi and Mari\~no~\cite{GrassiMarino2019}
+proposed exact quantization conditions by identifying the spectral curve of $H_N$ with the
+Baxter equation of the $N$-particle periodic Toda
+lattice~\cite{Gutzwiller1980,Gutzwiller1981,Sklyanin1985,GaudinPasquier1992,KharchevLebedev2001,KozlowskiTeschner2011}.
+Among their central observations were spontaneous parity-breaking ground-state degeneracies
+in the symmetric quartic double well ($N = 4$)---where tunneling splittings reverse sign and
+vanish at discrete coupling values---and purely real discrete bound states of the
+unbounded cubic potential ($N = 3$). In Section~7 of~\cite{GrassiMarino2019},
+the authors highlighted as open problems a direct operator-theoretic and exact-WKB derivation
+of these phenomena, the explicit construction of the degenerate eigenfunctions, and the
+non-perturbative mechanism of exact tunneling suppression.
+
+The starting point of the present work is Fourier duality—already noted for the periodic
+Toda Baxter difference equation~\cite{Gutzwiller1981,Sklyanin1985,KozlowskiTeschner2011}
+(and reducing to the modified Mathieu equation at $N=2$)—applied systematically as a
+structural framework across general polynomial $W_N$. In position space, $H_N$ is a nonlocal
+finite-difference operator acting on Hardy-strip wavefunctions analytic in
+$|\operatorname{Im} x| < \hbar$ with uniform $L^2$-boundary control
+$\sup_{|y|<\hbar}\|\psi(\cdot+iy)\|_{L^2(\R)} < \infty$:
+\begin{equation}\label{eq:pos-shift}
+  (H_N\psi)(x) = \psi(x + i\hbar) + \psi(x - i\hbar) + W_N(x)\psi(x).
+\end{equation}
+Under exact Fourier duality $\tilde\psi(p) = (2\pi\hbar)^{-1/2}\int_{\R} e^{-ixp/\hbar}\psi(x)\,dx$,
+so that $\hat{p} = p$ and $\hat{x} = i\hbar\frac{d}{dp}$, this Paley--Wiener strip condition
+maps isomorphically (with equivalent norms under the $L^2$-unitary Fourier transform) to
+exponential momentum decay $e^{|p|}\tilde\psi \in L^2(\R)$, and the nonlocal shift equation~\eqref{eq:pos-shift} collapses into a \emph{local $N$-th order linear
+ordinary differential equation} in momentum space:
+\begin{equation}\label{eq:mom-ode}
+  W_N\!\left(i\hbar\frac{d}{dp}\right)\tilde\psi(p) + \bigl(2\cosh(p) - E\bigr)\tilde\psi(p) = 0.
+\end{equation}
+For every even $N = 2m$ with monic $W_{2m}(x) = x^{2m} + \cdots$, Theorem~\ref{thm:wronskian}(1)
+establishes that $H_{2m}$ is semibounded below ($H_{2m} \ge 2 + \min_{\R} W_{2m}$) and
+essentially self-adjoint on $C_c^\infty(\R)$ with separated closure domain
+\begin{equation}\label{eq:domain-even}
+  D(H_{2m}) = \bigl\{\tilde\psi \in L^2(\R) : \tilde\psi^{(2m)},\, \cosh(p)\tilde\psi \in L^2(\R)\bigr\},
+\end{equation}
+carrying compact resolvent and purely discrete spectrum. By contrast, for odd $N = 2m+1$
+($m \ge 1$) the potential is unbounded below, $H_{2m+1}$ has deficiency indices $(1, 1)$ on
+$C_c^\infty(\R)$, and imposing $e^{|p|}\tilde\psi \in L^2(\R)$ eliminates the square-integrable
+oscillatory escape channel ($\omega = +i$). Across both parities, the shift-operator domain
+isolates an $\lfloor N/2\rfloor$-dimensional strictly decaying subspace $V_+(E) \subset \C^N$
+as $p \to +\infty$ (dimensions $1, 1, 2, 2, 3, 4$ for $N = 2, 3, 4, 5, 6, 8$). Much like the
+ODE/IM correspondence~\cite{DoreyTateo1999,BazhanovLukyanovZamolodchikov2001}, this single
+differential operator unifies the entire hierarchy across $N$: every maximal degeneracy,
+zero-tunneling state, and odd-potential real bound state arises from complete matching $V_+ = V_-$ of
+the $\lfloor N/2\rfloor$-dimensional decaying subspaces at $p = 0$.
+
+Combining operator theory, asymptotic ODE integration, periodic Toda spectral theory, and
+exact WKB analysis, we establish four main sets of results:
+\begin{enumerate}
+  \item \emph{Parity-factored Wronskians and exact localization algebra (Section~\ref{sec:algebra}).}
+    We prove via Levinson--Fedoryuk asymptotic integration~\cite{Eastham1989,Fedoryuk1993}
+    that for every even $N = 2m$, the asymptotic characteristic equation has zero purely
+    imaginary roots and exactly $m$ decaying rays ($\dim V_+ = m$), and we derive exact
+    parity factorizations $(-1)^{m(m-1)/2}(-2)^m D_- D_+$ of the global matching Wronskian
+    (giving $-2, -4, +8, +16$ for $N = 2, 4, 6, 8$). At $N=2$ the $1\mathrm{D}$ subspace
+    enforces Sturm--Liouville non-degeneracy; at $N=4$ the $4\times 4$ Wronskian factors on
+    $\Lambda^2(\R^4)$ with a conserved Lagrange invariant; at $N=6$ and $N=8$ a
+    gauge-invariant commutation block $B = M_e M_o^\top = 0$ governs maximal $m$-fold
+    degeneracies.
+  \item \emph{Double well ($N = 4$): zero-tunneling eigenfunctions, $\mathrm{SU}(4)$ Toda
+    bijection, and diabolical points (Section~\ref{sec:n4}).}
+    Projective $\Lambda^2(\C^4)$ compound-matrix shooting~\cite{Davey1979,NgReid1979}
+    resolves four ground and four excited crossings to $< 6\times 10^{-16}$. Abramov--Davey
+    QR reconstruction~\cite{Abramov1961,Davey1979} produces chiral localized eigenstates
+    $\psi_{L/R}(x)$ directly satisfying~\eqref{eq:pos-shift} to
+    $4.9\times 10^{-14}$--$1.2\times 10^{-13}$ with $99.95\%$--$99.999995\%$ single-well
+    probability and frozen unitary evolution ($\Delta P_L = 2.9\times 10^{-15}$ over
+    $t \in [0, 2000]$), realizing autonomous coherent destruction of
+    tunneling~\cite{GrossmannDittrichJungHanggi1991}. A fast $1\mathrm{D}$ cosh-eigenbasis
+    diagonalization of the $3\mathrm{D}$ $\mathrm{SU}(4)$ periodic Toda lattice establishes
+    up to $13$-digit agreement ($7$--$13$ digits across all $8/8$ symmetric $H_3 = 0$
+    crossings) and identifies an asymmetric $H_3 \neq 0$ zero-symmetry diabolical
+    point~\cite{BerryWilkinson1984} at $(u^*, h_3^*) = (9.7310, 6.0980)$ certified by
+    real-symmetric Berry holonomy $-1$ and a $10$-digit match to $|H_3^{\mathrm{Toda}}|$.
+  \item \emph{Odd-potential real bound states ($N = 3, 5$) and higher-fold degeneracies
+    ($N = 6, 8$) (Section~\ref{sec:higher}).}
+    Correctly separating the $L^2(\R_+)$ oscillatory ray $\omega = +i$ via the shift-operator
+    domain yields the $12$-digit $\mathrm{SU}(3)$ Toda match at $N = 3$ and three exact
+    twofold extension-invariant zero-width real bound states at $E = 0$ for $N = 5$ (the
+    finite-time-escape analogue of continuum bound
+    states~\cite{vonNeumannWigner1929,FriedrichWintgen1985}). For even $N = 2m$, balanced
+    $m$-fold degeneracy inside $\LGr(m, 2m)$ has generic excess codimension
+    $\lfloor m/2\rfloor\lfloor(m-1)/2\rfloor$ ($0, 1, 2$ for $N = 4, 6, 8$), which collapses
+    to $0$ consistent with periodic Toda integrability: at $N = 6$ we obtain two
+    $15$--$16$-digit threefold degeneracies (even-sector Berry holonomy $-1$, three-well
+    localization $99.61\%/98.83\%$), and at $N = 8$ we uncover an exact fourfold
+    ground-state degeneracy $E_0^{(+)} = E_0^{(-)} = E_1^{(+)} = E_1^{(-)}$
+    ($\|B\|_F = 2.8\times 10^{-11}$, Hermite spread $3.1\times 10^{-8}$) certified
+    simultaneously by \emph{both} even-sector and odd-sector Berry holonomies $-1$ and
+    supporting four mutually orthogonal stationary Wannier states ($94.98\%/98.68\%$).
+  \item \emph{Difference-equation $O(\hbar^2)$ exact WKB, Borel singularity flip, and
+    universal $4N$ Chebyshev action laws (Section~\ref{sec:wkb}).}
+    Expanding~\eqref{eq:pos-shift} directly~\cite{KashaniPoor2016,CodesidoMarino2018,GrassiGuMarino2020}
+    yields an endpoint-regular $O(\hbar^2)$ WKB phase correction sharpening all seven
+    $n = 0, 1$ $N = 4$ crossings by $4.1\times$--$159\times$. Conformal Borel--Pad\'e analysis~\cite{CostinDunne2020}
+    tracks the leading Borel singularity flip from positive-real barrier bion
+    $+2S_{\mathrm{inst}}$ ($u=2$) to negative-real complex-momentum loop $-S_{\mathrm{loop}}$
+    ($u_*^{(1)}$), reducing the order-$18$ ($K=18$) partial-sum error by $1.35\times 10^9\times$ and
+    revealing order-to-order convergence down to the subleading bion scale
+    $e^{-2\operatorname{Re}S_{\mathrm{inst}}} \sim 10^{-5}$. At the Chebyshev shallow-to-deep
+    thresholds (for $N = 4, 6, 8$ and all even $N = 2m$), all classical actions integrate in
+    closed elementary form and obey a universal $4N$ rational conservation law ($16, 24, 32$).
+\end{enumerate}
+Unless specified otherwise, we set $\hbar = 1$ throughout.
+
+% ============================================================================
+\section{Parity-Factored Wronskians and Exact Algebra}\label{sec:algebra}
+% ============================================================================
+
+\subsection{Asymptotic decaying subspaces and parity factorization}
+
+Consider a monic polynomial potential $W_N(x) = x^N + \sum_{j=1}^{N-1} c_j x^j$ of order
+$N \ge 2$ (setting $W_N(0) = 0$ without loss of generality by shifting $E$). In the momentum-space ODE~\eqref{eq:mom-ode}, as $p \to +\infty$ the dominant
+balance against $2\cosh(p) \sim e^p$ is governed by the scaled WKB ansatz
+$\tilde\psi'(p)/\tilde\psi(p) \sim \hbar^{-1} e^{p/N}\omega$, yielding the characteristic
+equation $i^N \omega^N + 1 = 0$, namely
+\begin{equation}\label{eq:char-eq}
+  \begin{cases}
+    (-1)^m \omega^{2m} + 1 = 0, & N = 2m,\\
+    i(-1)^m \omega^{2m+1} + 1 = 0, & N = 2m+1.
+  \end{cases}
+\end{equation}
+For even $N = 2m$ with symmetric potential $W_{2m}(-x) = W_{2m}(x)$, Eq.~\eqref{eq:mom-ode}
+is real and invariant under the parity involution $p \mapsto -p$, acting on the
+$2m$-component jet $y(p) = (\tilde\psi(p), \tilde\psi'(p), \dots, \tilde\psi^{(2m-1)}(p))^\top$
+at $p = 0$ via the diagonal reflection
+\begin{equation}\label{eq:parity-jet}
+  P_{2m} = \operatorname{diag}\bigl(1, -1, 1, -1, \dots, 1, -1\bigr).
+\end{equation}
+Let $V_+(E) \subset \C^{2m}$ be the space of jets at $p = 0$ of solutions to~\eqref{eq:mom-ode}
+decaying as $p \to +\infty$ (satisfying $e^p\tilde\psi \in L^2(\R_+)$), and
+$V_-(E) = P_{2m} V_+(E)$ the space decaying as $p \to -\infty$. Because~\eqref{eq:mom-ode}
+has real coefficients for $E \in \R$ and real symmetric $W_{2m}$, $V_+(E)$ is closed under
+complex conjugation and therefore spanned by a real basis $U \in \R^{2m\times m}$. Global
+eigenfunctions in the domain $D(H_{2m})$ of~\eqref{eq:domain-even} correspond to nontrivial
+intersections $V_+(E) \cap V_-(E) \neq \{0\}$, with geometric multiplicity $\dim(V_+ \cap V_-)$.
+
+\begin{theorem}[Asymptotic Subspace, Self-Adjoint Domain, and Parity-Factored Wronskians]\label{thm:wronskian}
+Let $N = 2m \ge 2$ be even, and let $H_N = 2\cosh(\hat{p}) + W_N(\hat{x})$ with
+symmetric monic $W_N(-x) = W_N(x)$.
+\begin{enumerate}
+  \item \emph{(Exact decaying-ray count, self-adjointness, and domain separation.)}
+    Eq.~\eqref{eq:char-eq} has zero purely imaginary roots for every $m \ge 1$ and splits
+    symmetrically into $m = N/2$ simple decaying rays ($\operatorname{Re}\omega < 0$) and
+    $m$ simple growing rays ($\operatorname{Re}\omega > 0$) as $p \to +\infty$. By
+    Levinson--Fedoryuk asymptotic integration, $\dim V_+(E) = m$ for all $E \in \C$,
+    $H_{2m}$ is essentially self-adjoint on $C_c^\infty(\R)$ with separated domain
+    $D(H_{2m})$ in~\eqref{eq:domain-even} and compact resolvent (purely discrete spectrum),
+    and the maximum possible degeneracy of any eigenvalue of $H_{2m}$ is $m$.
+  \item \emph{($N = 2$ Sturm--Liouville no-go.)} For any nonzero jet $v = (v_0, v_1)^\top \in V_+(E)$
+    spanning the $1\mathrm{D}$ decaying subspace, the $2\times 2$ global matching Wronskian
+    factors as
+    \begin{equation}\label{eq:w2}
+      \det[v,\, P_2 v] = -2\,v_0\,v_1.
+    \end{equation}
+    Because $v \neq 0$, the odd condition $D_- = v_0 = 0$ and even condition $D_+ = v_1 = 0$
+    can never vanish simultaneously; all eigenvalues of $H_2$ are strictly simple.
+  \item \emph{($N = 4$ Pl\"ucker factorization and symplectic invariant.)} For any basis
+    $\{v, w\}$ of the $2\mathrm{D}$ decaying subspace $V_+(E)$ of
+    $\hbar^4\tilde\psi^{(4)} + u\hbar^2\tilde\psi'' + (2\cosh p - E)\tilde\psi = 0$, the
+    $4\times 4$ matching Wronskian factors identically as
+    \begin{equation}\label{eq:w4}
+      \det[v, w, P_4 v, P_4 w] = -4\,D_-(v,w)\,D_+(v,w),
+    \end{equation}
+    where $D_-(v,w) = \det\bigl[\begin{smallmatrix}v_0 & w_0\\ v_2 & w_2\end{smallmatrix}\bigr] = z_{02}(0)$
+    and $D_+(v,w) = \det\bigl[\begin{smallmatrix}v_1 & w_1\\ v_3 & w_3\end{smallmatrix}\bigr] = z_{13}(0)$
+    are Pl\"ucker coordinates of $Z = v \wedge w \in \Lambda^2(\R^4)$. Along the induced
+    compound-matrix flow $Z' = A^{(2)}(p)Z$, the Lagrange symplectic invariant
+    \begin{equation}\label{eq:lag4}
+      I_4(Z) := z_{03} - z_{12} + \alpha z_{01} \equiv 0, \qquad \alpha = u/\hbar^2,
+    \end{equation}
+    is conserved identically, confining $V_+(E)$ to the Lagrangian Grassmannian $\LGr(2,4)$.
+    Simultaneous vanishing $D_- = D_+ = 0$ is algebraically consistent with $\dim V_+ = 2$
+    inside $\LGr(2,4)$ and occurs precisely when $V_+ = P_4 V_+$ splits into one even and
+    one odd eigenstate.
+  \item \emph{(Higher even orders $N = 2m \ge 6$: factorization, commutation block, and
+    symplectic Lagrangian geometry.)} For any basis matrix $U \in \R^{2m\times m}$ of
+    $V_+(E)$ with even-derivative rows $M_e \in \R^{m\times m}$ and odd-derivative rows
+    $M_o \in \R^{m\times m}$, the $2m\times 2m$ matching Wronskian factors identically as
+    \begin{equation}\label{eq:w2m}
+      \det[U,\, P_{2m} U] = (-1)^{m(m-1)/2}(-2)^m \det M_e \det M_o,
+    \end{equation}
+    giving $+8 D_- D_+$ at $N = 6$ and $+16 D_- D_+$ at $N = 8$. Whenever $U$ is orthonormal
+    ($U^\top U = \Id_m$) with orthogonal projector $\Pi_+ = U U^\top$, complete subspace
+    matching $V_+ = P_{2m} V_+$ (maximal $m$-fold degeneracy) holds if and only if the
+    $O(m)$-gauge-invariant $m\times m$ off-diagonal block vanishes:
+    \begin{equation}\label{eq:B-block}
+      P_{2m} \Pi_+ P_{2m} = \Pi_+ \quad\Longleftrightarrow\quad B := M_e M_o^\top = 0.
+    \end{equation}
+    Moreover, the canonical $2m$-th order Lagrange symplectic form $\omega_{2m}$ is
+    conserved along~\eqref{eq:mom-ode} and parity-anti-invariant
+    ($\omega_{2m}(P_{2m} x, P_{2m} y) = -\omega_{2m}(x, y)$), so $E_{\mathrm{even}}$ and
+    $E_{\mathrm{odd}}$ are complementary Lagrangian $m$-planes in $\LGr(m, 2m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Substituting $\omega = iy$ ($y \in \R$) into $(-1)^m\omega^{2m} + 1 = 0$ yields
+$y^{2m} + 1 \ge 1 > 0$, so no root lies on the imaginary axis; evenness pairs the $2m$
+simple roots as $\pm\omega$, giving $m$ with $\operatorname{Re}\omega < 0$ and $m$ with
+$\operatorname{Re}\omega > 0$ ($\{-1\}$, $\{e^{\pm 3\pi i/4}\}$, $\{-1, e^{\pm 2\pi i/3}\}$,
+and $\{e^{\pm 5\pi i/8}, e^{\pm 7\pi i/8}\}$ at $N = 2, 4, 6, 8$). Rescaling the jet by
+$y_k = \mu^{-k}\tilde\psi^{(k)}$ with $\mu(p) = \hbar^{-1} e^{p/(2m)}$ and passing to the
+Liouville--Green variable $t = 2m\mu(p)$ ($dt = \mu\,dp$) converts~\eqref{eq:mom-ode} into
+$dY/dt = (A_0 + t^{-1} B_0 + R(t))Y$, where $A_0$ has the $2m$ simple eigenvalues $\omega_j$,
+$B_0 = -\operatorname{diag}(0, 1, \dots, 2m-1)$, and evenness ($c_{2m-1} = 0$) makes
+$R(t) = O(t^{-2}) = O(e^{-p/m}) \in L^1([t_0,\infty); dt)$. Diagonalizing $A_0$ via
+$T^{-1}A_0 T = \operatorname{diag}(\omega_j)$ and applying standard $L$-diagonalization
+$Y = T(I + t^{-1} Q)Z$~\cite{Eastham1989,Fedoryuk1993} eliminates the off-diagonal entries of
+$t^{-1} T^{-1} B_0 T$, while its identical diagonal entries $(T^{-1} B_0 T)_{jj} = -(2m-1)/2$
+integrate into the common WKB prefactor $t^{-(2m-1)/2}$ and leave an $O(t^{-2}) \in L^1(dt)$
+remainder; because $E$ enters $R(t)$ only at $O(t^{-2m})$ while $A_0, B_0$ are real and
+$E$-independent, we have $\lambda_j(t) - \lambda_k(t) = \omega_j - \omega_k$ (constant in $t$),
+so Levinson's dichotomy holds for all $E \in \C$, yielding $m$ super-exponentially decaying and
+$m$ growing solutions ($\dim V_+(E) = m$). For essential self-adjointness on $C_c^\infty(\R)$,
+Plancherel's theorem gives $H_{2m} \ge 2 + \min_{\R} W_{2m}$; for any
+$\Lambda > -(2 + \min_{\R} W_{2m})$ and $u \in \ker(H_{2m}^* + \Lambda)$, ODE regularity gives
+$u \in C^\infty(\R)$ solving $(H_{2m}+\Lambda)u = 0$, so $u \in V_+(-\Lambda)\cap V_-(-\Lambda)$ decays super-exponentially with all derivatives
+(even conjugate-pair growing modes sharing $\operatorname{Re}\omega_j > 0$ cannot cancel in
+$L^2(\R_\pm)$), whence smooth cutoffs $\chi_R u \to u$ in graph norm and
+$0 = \langle u, (H_{2m}+\Lambda)u\rangle \ge (\Lambda + 2 + \min_{\R} W_{2m})\|u\|^2 \implies u \equiv 0$.
+Expanding $\|(W_{2m}(i\hbar\partial_p) + V)u\|^2$ on $C_c^\infty(\R)$ with $V(p) = 2\cosh p$
+and integrating the leading cross-term $m$ times by parts yields
+$2\hbar^{2m}\int V |u^{(m)}|^2\,dp$ plus commutators and lower-order $W_{2m}$ cross-terms
+controlled via $|V^{(j)}| \le V$, weighted interpolation
+$\int V |u^{(r)}|^2 \le \delta\int V |u^{(m)}|^2 + C_\delta\int V |u|^2$, and
+$V \le \eta V^2 + \frac{1}{4\eta}$, giving the coercivity bound
+$\|H_{2m}u\|^2 \ge c(\|u^{(2m)}\|^2 + \|Vu\|^2) - C\|u\|^2$. Passing to the closure gives
+$D(\overline{H_{2m}}) \subset D_{\mathrm{sep}}$, while $D_{\mathrm{sep}} \subset D(H_{2m}^*) = D(\overline{H_{2m}})$
+holds directly by Fourier interpolation of $u^{(2k)}$, proving~\eqref{eq:domain-even}. Since
+$D_{\mathrm{sep}}$ bounds $H^{2m}(\R)$ with tail control $\int_{|p|>R}|u|^2 \le (\cosh R)^{-2}\|Vu\|^2$,
+Rellich compactness yields compact resolvent and purely discrete spectrum. (Note that
+part~(1) extends identically to arbitrary real monic even-degree $W_{2m}$, such as the
+asymmetric operator~\eqref{eq:H4-asym}, after depressing $c_{2m-1} = 0$ by the unitary shift
+$x \mapsto x - c_{2m-1}/(2m)$ and absorbing odd-order cross-terms via the same interpolation.)
+
+(2)~Direct expansion gives $\det\bigl[\begin{smallmatrix}v_0 & v_0\\ v_1 & -v_1\end{smallmatrix}\bigr] = -2v_0v_1$.
+If $v_0 = v_1 = 0$, uniqueness of the initial-value problem forces $\tilde\psi \equiv 0$,
+contradicting $v \neq 0$.
+
+(3)--(4)~For general even $N = 2m$, permuting the rows of $[U,\, P_{2m} U]$ to place even
+derivative indices $(0,2,\dots,2m-2)$ above odd indices $(1,3,\dots,2m-1)$ (a shuffle
+having parity sign $(-1)^{m(m-1)/2}$) and subtracting column $j$ from column $m+j$ transforms
+$[U,\, P_{2m} U]$ into block-triangular form:
+\begin{equation}\label{eq:block-tri}
+  \begin{pmatrix} M_e & M_e \\ M_o & -M_o \end{pmatrix}
+  \longrightarrow
+  \begin{pmatrix} M_e & 0 \\ M_o & -2 M_o \end{pmatrix},
+\end{equation}
+whose determinant is $(-1)^{m(m-1)/2}(-2)^m \det M_e \det M_o$, evaluating to $-2, -4, +8, +16$
+for $m = 1, 2, 3, 4$ and proving~\eqref{eq:w2}, \eqref{eq:w4}, and~\eqref{eq:w2m}.
+For $N = 4$, differentiating $z_{ij} = v_i w_j - v_j w_i$ along $v^{(4)} = -\alpha v'' - q v$
+gives $z_{01}' = z_{02}$, $z_{03}' = z_{13} - \alpha z_{02}$, and $z_{12}' = z_{13}$, so
+$I_4'(Z) = (z_{13} - \alpha z_{02}) - z_{13} + \alpha z_{02} = 0$; since decaying solutions
+vanish as $p \to +\infty$, $I_4(Z(p)) \equiv 0$.
+For any even $N = 2m$ and orthonormal frame $U \in \R^{2m\times m}$, partitioning
+$\Pi_+ = U U^\top$ in the even/odd row-permuted basis gives
+\begin{equation*}
+  \begin{aligned}
+    \Pi_+ &= \begin{pmatrix} M_e M_e^\top & B \\ B^\top & M_o M_o^\top \end{pmatrix},\\
+    P_{2m} \Pi_+ P_{2m} &= \begin{pmatrix} M_e M_e^\top & -B \\ -B^\top & M_o M_o^\top \end{pmatrix},
+  \end{aligned}
+\end{equation*}
+so $P_{2m}\Pi_+ P_{2m} = \Pi_+$ holds iff $B = -B$, i.e.\ $B = M_e M_o^\top = 0$.
+Under an orthogonal basis change $U \mapsto U Q$ ($Q Q^\top = \Id_m$),
+$(M_e Q)(M_o Q)^\top = M_e (Q Q^\top) M_o^\top = B$, establishing $O(m)$ gauge invariance;
+conversely, $P_{2m}\Pi_+ P_{2m} = \Pi_+$ and $U^\top U = \Id_m$ imply
+$P_{2m} U = (P_{2m}\Pi_+) U = (\Pi_+ P_{2m}) U = U(U^\top P_{2m} U)$, proving
+$P_{2m} V_+ = V_+$. Finally, Green's identity for self-adjoint even-order operators defines
+the conserved skew-symmetric bilinear concomitant $\omega_{2m}(x, y) = x^\top J_{2m} y$.
+At $N = 6$,
+\begin{equation*}
+  \begin{aligned}
+    \omega_6(x, y) &= \sum_{k=0}^2 (-1)^{k+1}(x_k y_{5-k} - x_{5-k} y_k)\\
+                   &\quad + u_4\bigl[-(x_0 y_3 - x_3 y_0) + (x_1 y_2 - x_2 y_1)\bigr]\\
+                   &\quad - u_2(x_0 y_1 - x_1 y_0),
+  \end{aligned}
+\end{equation*}
+and at $N = 8$, $J_8 = \sum_{k=1}^4 c_{2k} S_k$ with $c_8 = 1$, $(c_6, c_4, c_2) = (u_6, u_4, u_2)$,
+and anti-diagonal skew blocks $(S_k)_{j, 2k-1-j} = (-1)^j$, $(S_k)_{2k-1-j, j} = -(-1)^j$
+($0 \le j < k$). Every nonzero entry pairs an even derivative with an odd derivative
+($i + j$ odd), so $\omega_{2m}(P_{2m} x, P_{2m} y) = -\omega_{2m}(x, y)$ and $\omega_{2m}$
+vanishes identically on both $E_{\mathrm{even}}$ and $E_{\mathrm{odd}}$.
+\end{proof}
+
+As an immediate baseline check of part~(2), for $N = 2$ ($H_2 = 2\cosh\hat{p} + \hat{x}^2$,
+the modified Mathieu operator), independent diagonalizations in the harmonic-oscillator
+Hermite position basis ($M = 50$) and the momentum-space Fourier discrete variable
+representation (DVR, $N_{\mathrm{grid}} = 160, P = 14$) agree across $E_0,\dots,E_4$
+($3.059174596902$, $5.285125967179$, $7.714579572992$, $10.327666944071$,
+$13.110095889441$) to $1.04\times 10^{-12}$, with minimum even--odd parity gap $2.2260$.
+Moreover, conformal Borel--Pad\'e resummation~\cite{CostinDunne2020} of the order-$22$ ($K=22$)
+Rayleigh--Schr\"odinger $\hbar$-series detects the complex-momentum loop instanton without
+prior input at $S_{\mathrm{lead}} = -15.9887$ (exact $-16$) and reproduces $E_0(\hbar)$ to
+$2.0\times 10^{-14}$, $1.7\times 10^{-12}$, and $7.2\times 10^{-13}$ at $\hbar = 1, 2, 4$
+(up to $3.4\times 10^{20}\times$ error reduction over the divergent partial sum).
+
+\subsection{Stationary zero-tunneling localization at degeneracy}
+
+\begin{proposition}[Stationary Single-Well Localization]\label{prop:localization}
+Let $H$ be a self-adjoint Hamiltonian commuting with the parity involution $P$ ($P^2 = \Id$).
+\begin{enumerate}
+  \item \emph{(Double-well chiral pair, $N = 4$.)} If orthonormal $\psi_\pm$ satisfy
+    $H\psi_\pm = E\psi_\pm$ and $P\psi_\pm = \pm\psi_\pm$, then the chiral combinations
+    $\psi_{L/R} = (\psi_+ \pm \psi_-)/\sqrt{2}$ are exact eigenstates of $H$ with eigenvalue
+    $E$ exchanged by parity ($P\psi_L = \psi_R$). Under unitary evolution
+    $\psi_L(t) = e^{-i E t/\hbar}\psi_L$, the expectation value
+    $\langle\psi_L(t), A\psi_L(t)\rangle = \langle\psi_L, A\psi_L\rangle$ of every
+    observable $A$ with $\psi_L \in D(A)$ is strictly time-independent.
+  \item \emph{(Triple-well triplet, $N = 6$.)} If a $3$-fold degenerate eigenspace at
+    energy $E$ splits as $2\text{ even} + 1\text{ odd}$, the center-well projector
+    $\chi_{[-x_b, x_b]}$ commutes with $P$, guaranteeing an orthonormal even eigenbasis
+    $\{\psi_C, \psi_{\mathrm{Se}}\}$ that diagonalizes the compressed $2\times 2$ operator
+    $\Pi_{E,+}\chi_{[-x_b, x_b]}\Pi_{E,+}$. Together with the odd eigenstate $\psi_o$, the
+    three mutually orthogonal states $\psi_C$ and $\psi_{L/R} = (\psi_{\mathrm{Se}} \pm \psi_o)/\sqrt{2}$
+    are exact degenerate eigenstates obeying $P\psi_C = \psi_C$, $P\psi_L = \psi_R$, and
+    exact zero-tunneling invariance for all $t$.
+  \item \emph{(Quadruple-well Wannier quartet, $N = 8$.)} If a $4$-fold degenerate eigenspace
+    at energy $E$ splits as $2\text{ even} + 2\text{ odd}$ inside $D(\hat{x})$, diagonalizing
+    $\Pi_E \hat{x} \Pi_E$ via the singular-value decomposition of its even--odd block yields
+    four mutually orthogonal exact eigenstates $\{\psi_1, \psi_2, \psi_3, \psi_4\}$ arranged
+    in two parity-exchanged pairs ($P\psi_1 = \psi_4$, $P\psi_2 = \psi_3$), each strictly
+    stationary for all $t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Linearity of $H$ and $P$ immediately implies $H\psi_{L/R} = E\psi_{L/R}$ and
+$P\psi_L = (\psi_+ - \psi_-)/\sqrt{2} = \psi_R$. Since $\psi_L(t) = u(t)\psi_L$ with
+$|u(t)|^2 = 1$, sesquilinearity cancels the scalar phase identically in
+$\langle u\psi_L, A(u\psi_L)\rangle = |u|^2\langle\psi_L, A\psi_L\rangle$. Parts~(2)
+and~(3) follow because any unitary rotation within a degenerate eigenspace of $H$ produces
+exact degenerate eigenstates; in~(3), because $P(\Pi_E\hat{x}\Pi_E)P = -\Pi_E\hat{x}\Pi_E$,
+in an even/odd eigenbasis $\Pi_E\hat{x}\Pi_E = \bigl(\begin{smallmatrix}0 & X\\ X^\dagger & 0\end{smallmatrix}\bigr)$,
+and the singular-value decomposition $X = U\Sigma V^\dagger$ yields unconditionally the two
+parity-exchanged orthogonal pairs $\psi_{k,\pm} = (u_k \pm v_k)/\sqrt{2}$ ($k=1,2$) with
+position eigenvalues $\pm\sigma_k$ (distinct and nonzero for $H_8$).
+\end{proof}
+
+Twenty finite-dimensional polynomial, matrix, and symbolic-ring identities underlying
+Theorem~\ref{thm:wronskian}, Proposition~\ref{prop:localization}, the even/odd imaginary-axis
+root dichotomy, the $\mathrm{SU}(4)$ Toda Lax curve and Jacobi symmetries (Section~\ref{sec:n4}),
+and the algebraic radical cancellations of the $N = 4, 6, 8$ Chebyshev action laws
+(Section~\ref{sec:wkb}) are machine-checked over $\Z$, $\Z[i]$, and $\Z[\sqrt{3}][i]$ in the standalone
+zero-dependency Lean~4 script \texttt{MomentumODEWronskian.lean} (zero custom axioms;
+analytic ODE asymptotics, continuous WKB integrals, Hilbert-space spectral theory, and
+numerical shootings are proved analytically here and verified in \texttt{verify\_paper.py}).
+Table~\ref{tab:taxonomy} summarizes the unified $\lfloor N/2\rfloor$ hierarchy across
+$N = 2,\dots,6, 8$.
+
+\begin{table}[t]
+\centering
+\caption{Unified $\lfloor N/2 \rfloor$ decaying-subspace taxonomy across $H_N = 2\cosh(\hat{p}) + W_N(\hat{x})$ ($\hbar = 1$). Complete matching $V_+ = V_-$ yields maximal $\lfloor N/2\rfloor$-fold degeneracies (simple at $N=2,3$) at the $\mathrm{SU}(N)$ periodic Toda ground parameters ($H_2 = u_{N-2}^*$ for $N \ge 3$, and $H_2 = E_0$ at $N = 2$; directly cross-checked against Toda diagonalization for $N = 3, 4$).}
+\label{tab:taxonomy}
+\scriptsize
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$N$ & Ord. & $\dim V_+$ & Complete matching $V_+ = V_-$ & Toda $H_2$ \\
+\midrule
+$2$ & 2nd & $1$ & Simple spectrum (SL no-go) & $3.0591745969$ \\
+$3$ & 3rd & $1$ & $1$-fold cubic bound st.\ ($E{=}0$) & $4.8374120077$ \\
+$4$ & 4th & $2$ & $2$-fold parity / diabolical pt. & $6.5624613143$ \\
+$5$ & 5th & $2$ & $2$-fold quintic bound st.\ ($E{=}0$) & $8.2674911459$ \\
+$6$ & 6th & $3$ & $3$-fold $E_0^{(+)}{=}E_0^{(-)}{=}E_1^{(+)}$ & $9.9627534373$ \\
+$8$ & 8th & $4$ & $4$-fold $E_0^{(\pm)}{=}E_1^{(\pm)}$ & $13.3388335488$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Double Well (\texorpdfstring{$N = 4$}{N = 4}): Zero-Tunneling Eigenfunctions, Toda Bijection, and Diabolical Points}\label{sec:n4}
+% ============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{fig1_n4_wronskian_and_zero_tunneling.pdf}
+  \caption{\textbf{Quartic double well $H_4 = 2\cosh(\hat{p}) + \hat{x}^4 - u\hat{x}^2$ ($\hbar = 1$): parity inversions, localized eigenstates, and frozen unitary evolution.}
+  \textbf{(a)}~Parity splitting $|\Delta E(u)| = |E_0^{(-)} - E_0^{(+)}|$ across $u \in [4.6, 14.3]$: shaded regions mark parity-inverted bands ($\Delta E < 0$, odd ground state) separated by four exact degeneracies $u_*^{(1)},\dots,u_*^{(4)}$ (stars) refined by $\Lambda^2(\C^4)$ compound-matrix shooting.
+  \textbf{(b)}~Position-space probability densities $|\psi_L(x)|^2$ and $|\psi_R(x)|^2$ reconstructed directly from the $4$-th order momentum ODE at $u_*^{(1)} = 6.562461$ ($P_L = 99.9466\%$, direct complex-shift residual $4.9\times 10^{-14}$), overlaid with $W_4(x)$ (dashed).
+  \textbf{(c)}~Exact unitary evolution $P_L(t)$ from $\psi_L(0)$ over $t \in [0, 2000]$: at $u_*^{(1)}$ the left-well probability stays frozen ($\Delta P_L = 2.9\times 10^{-15}$), whereas detuning by $\pm 0.25$ restores full $99.8\%$--$99.9\%$ Rabi oscillations of opposite splitting sign.}
+  \label{fig:n4}
+\end{figure*}
+
+\subsection{Projective \texorpdfstring{$\Lambda^2(\C^4)$}{Lambda\textasciicircum 2(C\textasciicircum 4)} shooting and zero-tunneling eigenfunctions}
+
+For the symmetric quartic double well $W_4(x) = x^4 - u x^2$, Eq.~\eqref{eq:mom-ode} is
+the fourth-order self-adjoint beam-buckling operator
+\begin{equation}\label{eq:ode4}
+  \hbar^4 \tilde\psi^{(4)}(p) + u\hbar^2 \tilde\psi''(p) + \bigl(2\cosh(p) - E\bigr)\tilde\psi(p) = 0.
+\end{equation}
+Integrating individual decaying solutions from $p_{\max} \gg 1$ back to $p = 0$ suffers from
+exponential parasitic growth in the two growing rays $\omega = e^{\pm i\pi/4}$. Lifting the
+$2\mathrm{D}$ decaying plane $V_+(E, u)$ to its unit Pl\"ucker vector
+$Z = (z_{01}, z_{02}, z_{03}, z_{12}, z_{13}, z_{23})^\top \in S^5 \subset \Lambda^2(\R^4)$
+removes this stiffness completely~\cite{Davey1979,NgReid1979}: the pairwise sum of the two
+decaying exponents $\omega_1 + \omega_2 = -\sqrt{2}$ is strictly real and uniquely minimal
+among all six pairwise sums in $\Lambda^2(\C^4)$, so backward integration of the
+normalized projective flow $Z' = A^{(2)}(p)Z - (Z^\top A^{(2)}(p)Z)Z$ on $S^5$ is
+exponentially stable.
+
+At $p = 0$, the parity-factored Wronskians of Theorem~\ref{thm:wronskian} are read off
+directly as $D_+(E, u) = z_{13}(0)$ (even) and $D_-(E, u) = z_{02}(0)$ (odd). Simultaneous
+root-finding on $(D_+, D_-) = (0, 0)$ (integrated via eighth-order Dormand--Prince
+\texttt{DOP853} from $p_{\max} = 12$ and cross-checked at $p_{\max} = 13$) isolates all four
+ground-state crossings $k = 1,\dots,4$ (Table~\ref{tab:n4-crossings}) to $|D_\pm| \le 5.6\times 10^{-16}$
+while conserving the Lagrange invariant~\eqref{eq:lag4} to $\le 2.3\times 10^{-16}$.
+Between crossings, $\Delta E(u) = E_0^{(-)}(u) - E_0^{(+)}(u)$ strictly alternates sign
+(Fig.~\ref{fig:n4}(a)): $+0.2084$ ($u = 5.0$) $\to$ $-6.08\times 10^{-3}$ ($u = 7.2$) $\to$
+$+6.46\times 10^{-4}$ ($u = 9.6$) $\to$ $-9.90\times 10^{-5}$ ($u = 12.0$) $\to$
+$+1.98\times 10^{-5}$ ($u = 14.0$). The same Pl\"ucker shooting isolates four excited
+crossings to $< 6\times 10^{-16}$: level $n = 1$ at
+$u_* = 9.6355705531$, $11.8176061046$, $14.1248489987$ with
+$E_* = -5.491933404$, $-14.479172528$, $-26.873269123$, and level $n = 2$ at
+$u_* = 12.9319845351$, $E_* = -6.182821837$.
+
+To construct the degenerate eigenfunctions directly from the differential equation without
+relying on DVR diagonalization, we apply Abramov--Davey QR multiple
+shooting~\cite{Abramov1961,Davey1979} on $p \in [0, 13.5]$ ($270$ subintervals, momentum
+tail $|\tilde\psi(p_{\max})| \le 10^{-34}$): a backward pass reorthonormalizes the
+$4\times 2$ decaying basis matrix $U_j$ via QR factorization $Y_j = U_j R_j$; at $p = 0$ the
+null vectors of the even and odd boundary blocks select $\tilde\psi_+$ and $\tilde\psi_-$;
+and a forward triangular solve recovers $\tilde\psi_\pm(p)$ uniformly to $10^{-14}$.
+Inverse Fourier transformation yields the real-space chiral states
+$\psi_{L/R}(x) = (\psi_+ \pm \psi_-)/\sqrt{2}$ (Fig.~\ref{fig:n4}(b)), which we test
+directly against the complex-shift operator~\eqref{eq:pos-shift} via the relative residual
+\begin{equation}\label{eq:shift-res}
+  r_{\mathrm{shift}} := \max_{|x| \le 3.5}
+  \frac{\bigl|\psi_L(x{+}i){+}\psi_L(x{-}i){+}(W_4(x){-}E_*)\psi_L(x)\bigr|}{\|\psi_L\|_\infty}.
+\end{equation}
+As reported in Table~\ref{tab:n4-crossings}, $r_{\mathrm{shift}}$ lies between
+$4.91\times 10^{-14}$ and $1.18\times 10^{-13}$ across all four crossings, while left-well
+localization $P_L = \int_{-\infty}^0 |\psi_L(x)|^2\,dx$ increases from $99.9466\%$ ($k=1$)
+to $99.999995\%$ ($k=4$, right-well leakage $5.33\times 10^{-8}$).
+
+\begin{table}[t]
+\centering
+\caption{Exact $N = 4$ ground-state crossings ($H_4 = 2\cosh\hat{p} + \hat{x}^4 - u\hat{x}^2$, $\hbar = 1$) refined by projective $\Lambda^2(\C^4)$ shooting ($p_{\max} = 13$) and Abramov--Davey QR eigenfunction reconstruction ($p_{\max} = 13.5$).}
+\label{tab:n4-crossings}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $u_*^{(k)}$ & $E_*^{(k)}$ & $\max|D_\pm|$ & $P_L$ & $r_{\mathrm{shift}}$ \\
+\midrule
+$1$ & $6.56246131428$  & $-4.72710364954$  & $5.6{\times}10^{-16}$ & $0.9994661$ & $4.91{\times}10^{-14}$ \\
+$2$ & $8.69398995954$  & $-12.03025158506$ & $6.6{\times}10^{-17}$ & $0.9999952$ & $5.81{\times}10^{-14}$ \\
+$3$ & $10.94446221171$ & $-22.31100396873$ & $2.3{\times}10^{-16}$ & $0.9999988$ & $8.11{\times}10^{-14}$ \\
+$4$ & $13.30280014769$ & $-35.87425238200$ & $2.5{\times}10^{-16}$ & $0.99999995$ & $1.18{\times}10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:n4}(c) contrasts exact unitary time evolution $e^{-i H_4(u) t}\psi_L(0)$
+over $t \in [0, 2000]$ (where at each coupling $u$, $\psi_L(0) = (\psi_+(u) + \psi_-(u))/\sqrt{2}$
+is formed from the parity ground states of $H_4(u)$). At the exact crossing $u = u_*^{(1)}$, $P_L(t)$ remains locked at
+$0.99946614$ with total numerical swing $2.89\times 10^{-15}$ (consistent with
+Proposition~\ref{prop:localization}), providing a time-independent autonomous counterpart
+to Floquet coherent destruction of tunneling~\cite{GrossmannDittrichJungHanggi1991}. Detuning
+to $u_*^{(1)} - 0.25$ yields $\Delta E = +8.721\times 10^{-3}$ (Rabi period $T_R = 720.50$,
+swing $0.9981$), whereas detuning to $u_*^{(1)} + 0.25$ reverses the splitting to
+$\Delta E = -4.407\times 10^{-3}$ ($T_R = 1425.62$, swing $0.9994$).
+
+\subsection{Exact \texorpdfstring{$\mathrm{SU}(4)$}{SU(4)} periodic Toda spectral bijection and zero-symmetry diabolical point}
+
+The discrete crossing values $(u_*, E_*)$ coincide identically with the joint spectrum of
+the $4$-particle periodic Toda lattice~\cite{Gutzwiller1980,Sklyanin1985,GaudinPasquier1992,GrassiMarino2019}.
+For the $4\times 4$ periodic Toda Lax matrix $L_4(\lambda)$ with diagonal momenta $p_j$,
+off-diagonal couplings $a_j = e^{(q_j - q_{j+1})/2}$ ($a_1 a_2 a_3 a_4 = 1$), and
+center-of-mass constraint $\sum_{j=1}^4 p_j = 0$, clearing $\lambda^{-1}$ yields the exact
+characteristic identity
+\begin{equation}\label{eq:toda4-lax}
+  \lambda\det\!\bigl(x\Id - L_4(\lambda)\bigr)
+  = \lambda\bigl(x^4 - H_2 x^2 - H_3 x + H_4\bigr) - (\lambda^2 + 1),
+\end{equation}
+where $H_2 = \frac{1}{2}\sum_j p_j^2 + \sum_j e^{q_j - q_{j+1}}$ and
+$H_4 = p_1 p_2 p_3 p_4 - \sum_{\mathrm{cyc}} p_j p_{j+1} e^{q_{j+2}-q_{j+3}} + e^{q_1-q_2+q_3-q_4} + e^{q_2-q_3+q_4-q_1}$.
+Setting $\lambda = -e^p$ maps~\eqref{eq:toda4-lax} directly onto the spectral curve
+$2\cosh(p) + x^4 - H_2 x^2 - H_3 x = -H_4$ of $H_4$ with $u = H_2$, $h_3 = H_3$, and
+$E = -H_4$. Crucially, every product $p_j p_{j+1} e^{q_{j+2}-q_{j+3}}$ in $H_4$ acts on
+disjoint particle indices, so $H_4$ has zero quantum ordering ambiguity.
+
+Introducing orthonormal center-of-mass-free Jacobi coordinates $(y_1, y_2, y_3)$ via
+$q_1 - q_2 = y_1 + y_3$, $q_2 - q_3 = -y_1 + y_2$, $q_3 - q_4 = y_1 - y_3$,
+$q_4 - q_1 = -y_1 - y_2$ and conjugate momenta $2p_1 = P_1 + P_2 + P_3$,
+$2p_2 = -P_1 + P_2 - P_3$, $2p_3 = P_1 - P_2 - P_3$, $2p_4 = -P_1 - P_2 + P_3$
+reduces the $3\mathrm{D}$ Toda quadratic and cubic Hamiltonians to
+\begin{align}
+  H_2^{\mathrm{Toda}} &= \tfrac{1}{2}(P_1^2 {+} P_2^2 {+} P_3^2) + 2e^{y_1}\cosh y_3 + 2e^{-y_1}\cosh y_2,\label{eq:toda4-jacobi}\\
+  H_3^{\mathrm{Toda}} &= P_1 P_2 P_3 + 2e^{y_1}\sinh(y_3)\,P_2 - 2e^{-y_1}\sinh(y_2)\,P_3.\label{eq:toda4-h3}
+\end{align}
+Three exact involutions preserve $H_2^{\mathrm{Toda}}$ while inverting
+$H_3^{\mathrm{Toda}} \mapsto -H_3^{\mathrm{Toda}}$: the single-coordinate reflections
+$R_2 : y_2 \mapsto -y_2$ and $R_3 : y_3 \mapsto -y_3$, and the combined exchange involution
+$S : (y_1, y_2, y_3) \mapsto (-y_1, y_3, y_2)$ (note that reflecting $y_1 \mapsto -y_1$
+alone preserves neither $H_2^{\mathrm{Toda}}$ nor the parity of $H_3^{\mathrm{Toda}}$).
+The two-step cyclic shift $C_4^2 = R_2 R_3 : (y_2, y_3) \mapsto (-y_2, -y_3)$ commutes with
+all three Toda integrals $(H_2, H_3, H_4)$, and its $C_4^2 = +1$ eigenspace splits into the
+direct sum $(+, +) \oplus (-, -)$ of $(R_2, R_3)$ parity sectors. Because $H_3^{\mathrm{Toda}}$
+anticommutes with $R_2$ and $R_3$ separately, its diagonal expectation vanishes on $(+, +)$
+while its off-diagonal action maps $(+, +) \leftrightarrow (-, -)$. Consequently, every
+$H_3^{\mathrm{Toda}} = \pm h_3 \neq 0$ doublet in the $C_4^2 = +1$ sector spans
+$\{|\psi_{ee}\rangle, |\psi_{oo}\rangle\}$ across $(+, +) \oplus (-, -)$, contributing
+exactly one $(H_2, H_4)$ eigenstate $|\psi_{ee}\rangle$ to the even-$(y_2, y_3)$ subsector,
+with its exact cubic charge magnitude recovered directly as
+$|H_3^{\mathrm{Toda}}| = \|H_3^{\mathrm{Toda}} |\psi_{ee}\rangle\|_2$.
+
+Expanding~\eqref{eq:toda4-jacobi} in the $1\mathrm{D}$ eigenbasis of
+$(-\frac{1}{2}\partial_y^2 + 2\cosh y)$ ($M_1 = 28$, $M_{2e} = 14$ in the even-$(y_2, y_3)$
+subsector of $C_4^2 = +1$, with $M_{2o} = 14$ odd basis states to evaluate
+$\|H_3^{\mathrm{Toda}} |\psi_{ee}\rangle\|_2$; total runtime $\approx 1.5\,\mathrm{s}$)
+yields the lowest $12$ eigenstates listed in Table~\ref{tab:toda4}, together with their
+eigenvalues $S \in \{\pm 1\}$ under the exchange involution
+$S : (y_1, y_2, y_3) \mapsto (-y_1, y_3, y_2)$ (which coincides with the cyclic shift $C_4$
+on the $(+, +)$ subsector).
+
+\begin{table}[t]
+\centering
+\caption{Lowest $12$ eigenstates of the $3\mathrm{D}$ $\mathrm{SU}(4)$ periodic Toda lattice in the even-$(y_2, y_3)$ subsector of $C_4^2 = +1$, compared against $H_4$ crossings $(n, k)$. Here $S \in \{\pm 1\}$ is the eigenvalue of the exchange involution $(y_1, y_2, y_3) \mapsto (-y_1, y_3, y_2)$, and $|H_3| = \|H_3^{\mathrm{Toda}}|\psi_{ee}\rangle\|_2$ vanishes up to finite-basis truncation ($\le 4.5\times 10^{-3}$, printed as $0$) on all $8/8$ symmetric states while recovering the cubic charge of the four $(+,+)\oplus(-,-)$ doublets ($m = 3, 6, 8, 9$; the complementary $C_4^2 = -1$ sector houses additional $H_3 \neq 0$ doublets).}
+\label{tab:toda4}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}rcccclcc@{}}
+\toprule
+$m$ & $H_2^{\mathrm{Toda}}$ & $H_4^{\mathrm{Toda}}$ & $|H_3|$ & $S$ & $(n,k)$ & $|\Delta H_2|$ & $|\Delta H_4|$ \\
+\midrule
+$0$  & $6.562461314$  & $4.727103650$  & $0$      & $+1$ & $(0,1)$ & $1.7{\times}10^{-13}$ & $3.6{\times}10^{-13}$ \\
+$1$  & $8.693989960$  & $12.030251585$ & $0$      & $-1$ & $(0,2)$ & $3.1{\times}10^{-11}$ & $1.5{\times}10^{-10}$ \\
+$2$  & $9.635570554$  & $5.491933406$  & $0$      & $+1$ & $(1,1)$ & $4.0{\times}10^{-10}$ & $2.1{\times}10^{-9}$ \\
+$3$  & $9.730998351$  & $4.375516881$  & $6.0980$ & $-1$ & asym.   & $1.5{\times}10^{-11}$ & $6.4{\times}10^{-10}$ \\
+$4$  & $10.944462213$ & $22.311003974$ & $0$      & $+1$ & $(0,3)$ & $1.0{\times}10^{-9}$  & $4.9{\times}10^{-9}$ \\
+$5$  & $11.817606131$ & $14.479172663$ & $0$      & $-1$ & $(1,2)$ & $2.7{\times}10^{-8}$  & $1.3{\times}10^{-7}$ \\
+$6$  & $11.914555793$ & $13.240922335$ & $6.3285$ & $+1$ & $H_3{\neq}0$ & --- & --- \\
+$7$  & $12.931984642$ & $6.182822419$  & $0$      & $+1$ & $(2,1)$ & $1.1{\times}10^{-7}$  & $5.8{\times}10^{-7}$ \\
+$8$  & $13.012855130$ & $4.999930993$  & $7.4918$ & $-1$ & $H_3{\neq}0$ & --- & --- \\
+$9$  & $13.261642507$ & $1.493335864$  & $14.842$ & $+1$ & $H_3{\neq}0$ & --- & --- \\
+$10$ & $13.302800168$ & $35.874252465$ & $0$      & $-1$ & $(0,4)$ & $2.0{\times}10^{-8}$  & $8.3{\times}10^{-8}$ \\
+$11$ & $14.124849660$ & $26.873272137$ & $0$      & $+1$ & $(1,3)$ & $6.6{\times}10^{-7}$  & $3.0{\times}10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All $8/8$ $H_3 = 0$ eigenstates in the lowest $12$ levels match the Pl\"ucker-refined
+symmetric crossings of $H_4$ in an exact $1$-to-$1$ bijection on \emph{both} commuting
+Hamiltonians ($H_2^{\mathrm{Toda}} = u_*$ and $H_4^{\mathrm{Toda}} = -E_*$), reaching
+$13$-digit agreement ($1.68\times 10^{-13}$ on $H_2$, $3.62\times 10^{-13}$ on $H_4$) at
+the ground state $m = 0$ and $7$--$11$ digits on excited levels (limited only by the
+$M_{2e} = 14$ truncation). Testing the parity-broken asymmetric operator
+\begin{equation}\label{eq:H4-asym}
+  H_4(u, h_3) = 2\cosh(\hat{p}) + \hat{x}^4 - u\hat{x}^2 - h_3\hat{x},
+\end{equation}
+which possesses \emph{no} spatial parity symmetry, directly confirms a true twofold
+diabolical point~\cite{BerryWilkinson1984} at $(u^*, h_3^*) = (9.7309983515, 6.0980251957)$
+where $E_2 = E_3 = -4.3755168806$ (DVR gap $2.62\times 10^{-12}$), matching Toda state
+$m = 3$ across \emph{all three} Toda charges: $1.5\times 10^{-11}$ on $H_2$,
+$6.4\times 10^{-10}$ on $H_4$, and $7.1\times 10^{-10}$ on $|H_3|$
+($6.0980251964$ vs.\ $h_3^* = 6.0980251957$). Moreover, transforming $H_4(u, h_3)$ to its
+real-symmetric representation $[P_e, i P_o]$ and parallel-transporting the $E_2$ eigenvector
+around a radius-$10^{-4}$ loop centered on $(u^*, h_3^*)$ yields exact real-symmetric Berry
+holonomy $-1.000000$ (minimum ring gap $7.53\times 10^{-6}$), topologically certifying a
+genuine conical intersection. Thus exact degeneracy in $H_4$ is governed by complete matching
+$V_+ = V_-$ of the $2\mathrm{D}$ decaying subspaces (where for $h_3 \neq 0$, $V_- = \mathcal{T}(V_+)$
+denotes the $p \to -\infty$ decaying subspace rather than $P_4 V_+$), not by parity symmetry alone.
+
+% ============================================================================
+\section{Higher-Order Generalizations: \texorpdfstring{$N = 3, 5$}{N = 3, 5} Real Bound States and \texorpdfstring{$N = 6, 8$}{N = 6, 8} Higher-Fold Degeneracies}\label{sec:higher}
+% ============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{fig2_n6_triple_degeneracy_and_n5_bic.pdf}
+  \caption{\textbf{Higher-order generalizations: $N = 6$ threefold degeneracies, triple-well localization, and $N = 3, 5$ zero-width real bound states.}
+  \textbf{(a)}~Local $(u_4, u_2)$ map of the symmetric sextic $H_6 = 2\cosh(\hat{p}) + \hat{x}^6 - u_4\hat{x}^4 + u_2\hat{x}^2$: the even-sector gap $\log_{10}(E_1^{(+)} - E_0^{(+)})$ (contours) collapses to an isolated conical intersection at Triple Point~\#1 $(9.9628, 23.1901)$ (even-sector Berry holonomy $-1$), where $E_0^{(-)}$ meets both even levels to $15$--$16$ digits alongside nearby $1\mathrm{D}$ twofold parity-breaking curves $E_0^{(-)} = E_0^{(+)}$ (crimson).
+  \textbf{(b)}~Three mutually orthogonal exact degenerate eigenstates at Triple Point~\#1 localized in the left ($98.83\%$), center ($99.61\%$), and right ($98.83\%$) wells of $W_6(x)$ (dashed; barriers at $x = \pm 1.227$).
+  \textbf{(c)}~Log-scale decay width $|\mathrm{Im}\,E_0(h)|$ of the unbounded $N = 3$ cubic showing a quadratic touch-zero ($4.3\times 10^{-13}$) at the $\mathrm{SU}(3)$ Toda ground state $h^* = 4.837412$; inset: complex-dilated DVR spectrum of the unbounded $N = 5$ quintic at its candidate $\mathrm{SU}(5)$ ground point $(8.2675, 12.5005)$ with two degenerate real bound states pinned at $E = 0$ (star) well separated from the discrete Gamow resonance branch ($E_2 = 7.271 - 0.085i$, $|E_2| = 7.271$).}
+  \label{fig:n6-n5}
+\end{figure*}
+
+\subsection{Unbounded odd potentials (\texorpdfstring{$N = 3, 5$}{N = 3, 5}): extension-invariant zero-width bound states}
+
+For odd $N = 2m + 1$, the potential $W_N(x)$ is unbounded below as $x \to -\infty$, so the
+generic complex-dilated spectrum consists of discrete decaying Gamow resonances rather than
+real bound states. In the momentum-space ODE~\eqref{eq:mom-ode}, the characteristic
+equation~\eqref{eq:char-eq}, $i(-1)^m \omega^{2m+1} + 1 = 0$ (equivalently
+$(i\omega)^N = -1$), \emph{always} admits the purely imaginary oscillatory root $\omega = +i$
+alongside $m$ strictly decaying rays ($\operatorname{Re}\omega < 0$) and $m$ strictly growing
+rays ($\operatorname{Re}\omega > 0$) as $p \to +\infty$ (explicitly $\{e^{-5\pi i/6}\}$, $+i$,
+$\{e^{-i\pi/6}\}$ at $N = 3$, and $\{e^{9\pi i/10}, e^{-7\pi i/10}\}$, $+i$,
+$\{e^{i\pi/10}, e^{-3\pi i/10}\}$ at $N = 5$). Applying the same Liouville--Green scaling
+$t = N\hbar^{-1} e^{p/N}$ and $L$-diagonalization (after depressing $c_{N-1} = 0$, giving
+$(T^{-1}B_0 T)_{jj} = -m$ and $R(t) = O(t^{-2}) \in L^1(dt)$) rigorously establishes this
+$(m, 1, m)$ dichotomy and shows that along $\omega = +i$,
+$\operatorname{Re}\beta = -(N-1)/(2N) = -m/(2m+1) < 0$ (exact $\beta = -m/(2m+1)$ for
+$c_{N-1} = 0$). Hence for every $m \ge 1$ the normalized oscillatory channel
+$u_{\mathrm{osc}}(p) \sim c_\pm e^{-m|p|/N}\exp(\pm i N \hbar^{-1} e^{|p|/N})$ ($p \to \pm\infty$)
+lies in $L^2(\R_\pm)$ (corresponding in position space to finite-time escape
+$|\psi(x)| \sim |x|^{-N/2} \in L^2(\R_-)$), so the spaces $S_\pm(E) \subset \C^{2m+1}$ of
+$L^2(\R_\pm)$ solutions to $(H_{2m+1} - E)u = 0$ have dimension $m + 1$, giving
+$\dim(S_+ \cap S_-) \ge 1$ for all $E \in \C\setminus\R$. On the other hand, integrating by
+parts yields Green's boundary flux
+$2i(\operatorname{Im}E)\|u\|^2 = [\mathcal{B}(u,u)]_{-\infty}^{+\infty} = i N \hbar\,(|c_+|^2 - |c_-|^2)$,
+where each of the $N-1$ derivatives $i\hbar\partial_p$ cancels $\hbar^{-1}$ from the phase:
+any $2\mathrm{D}$ subspace of $S_+ \cap S_-$ would contain a nonzero $u$ with $c_+ = 0$ (for
+$\operatorname{Im}E > 0$) or $c_- = 0$ (for $\operatorname{Im}E < 0$), contradicting the sign
+of $\operatorname{Im}E$. Hence $H_{2m+1}$ has limit-circle deficiency indices $(1, 1)$ on
+$C_c^\infty(\R)$, yielding a $U(1)$ family of self-adjoint extensions $H_\alpha$
+($c_+ = e^{i\alpha} c_-$); because the limit-circle oscillatory channel lies in $L^2(\R_\pm)$,
+each $H_\alpha$ has a compact resolvent and purely discrete spectrum sweeping $\R$ as
+$\alpha$ varies over $U(1)$. Crucially, the oscillatory mode fails the shift-operator /
+Paley--Wiener domain condition $e^{|p|}\tilde\psi \in L^2(\R)$ (since
+$e^p \cdot e^{-mp/(2m+1)} = e^{(m+1)p/(2m+1)} \notin L^2(\R_+)$). On any homogeneous solution
+$(H_{2m+1} - E)\tilde\psi = 0$ in $S_+(E) \cap S_-(E)$, imposing $e^{|p|}\tilde\psi \in L^2(\R)$
+therefore enforces $c_+ = c_- = 0$, placing $\tilde\psi$ in the minimal closed symmetric
+domain $D(\overline{H_{2m+1}})$ and isolating the $m$-dimensional super-exponentially
+decaying subspace $V_+(E) \subset \C^{2m+1}$.
+
+Under momentum-space $\PT$ conjugation $\tilde\psi(p) \mapsto \overline{\tilde\psi(-p)}$
+(position-space time reversal $\mathcal{T} : \psi(x) \mapsto \overline{\psi(x)}$ of the
+symmetric operator $H_{2m+1}$), $V_+(E)$ maps onto $V_-(E) = \mathcal{T}(V_+(E))$ for
+every real $E \in \R$. Choosing odd potentials $W_{2m+1}(-x) = -W_{2m+1}(x)$ and pinning
+$E = 0$ selects the reflection-symmetric sector $H_{2m+1}^{\mathrm{Toda}} = 0$ of the
+$\mathrm{SU}(2m+1)$ periodic Toda lattice (whereas chiral Toda states with
+$H_{2m+1}^{\mathrm{Toda}} \neq 0$ yield real bound states at $E \neq 0$). Complete matching
+$\Pi_+ = \Pi_-$ at $p = 0$ therefore produces $m$-fold degenerate \emph{extension-invariant}
+($\alpha$-independent) real bound states satisfying $c_+ = c_- = 0$—shared by all
+self-adjoint extensions $H_\alpha$ and appearing equivalently as zero-width (purely real)
+bound states among the discrete complex Gamow resonances of the unbounded potential (the
+finite-time-escape counterpart of bound states in the
+continuum~\cite{vonNeumannWigner1929,FriedrichWintgen1985}, termed real discrete bound
+states in~\cite{GrassiMarino2019}).
+
+At $N = 3$ ($H_3 = 2\cosh\hat{p} + \hat{x}^3 - h\hat{x}$), $\dim V_+ = 1$. Complex
+dilatation $x \to e^{i\theta} x$, $p \to e^{-i\theta} p$ at two independent angles
+($\theta = 0.12$ and $\theta = 0.16$, agreeing to $1.51\times 10^{-13}$) reveals a sharp
+quadratic touch-zero of the resonance width $\operatorname{Im} E_0(h)$ at
+$h^* = 4.837412007699$ ($|\operatorname{Re} E_0| = 1.1\times 10^{-13}$,
+$|\operatorname{Im} E_0| = 4.3\times 10^{-13}$, with $\operatorname{Im} E_0 < 0$ on both
+sides, Fig.~\ref{fig:n6-n5}(c)). Independently diagonalizing the $2\mathrm{D}$
+relative-coordinate $3$-particle periodic Toda lattice
+$H_{\mathrm{Toda}}^{(3)} = \frac{1}{2}(p_y^2 + p_z^2) + e^{\sqrt{2}y} + e^{-y/\sqrt{2}+\sqrt{3/2}z} + e^{-y/\sqrt{2}-\sqrt{3/2}z}$
+on a $44\times 44$ even-$z$ Fourier DVR grid gives $E_0(\mathrm{Toda}_3) = 4.837412007698$,
+matching $h^*$ to $1.46\times 10^{-12}$ ($12$ digits).
+
+Pushing to the unbounded quintic $H_5 = 2\cosh\hat{p} + \hat{x}^5 - u_3\hat{x}^3 + u_1\hat{x}$
+raises the decaying-subspace dimension to $\dim V_+ = 2$. Using QR-orthonormalized backward
+shooting of the $2\mathrm{D}$ super-exponentially decaying frame $U \in \C^{5\times 2}$ of
+$\tilde\psi^{(5)} + u_3\tilde\psi''' + u_1\tilde\psi' - i(2\cosh p - E)\tilde\psi = 0$
+(backward QR integration isolates $V_+$ cleanly because the neutral $\omega = +i$ ray grows
+only sub-exponentially backwards) and minimizing the Frobenius projector difference
+$\|\Pi_+ - \Pi_-\|_F$ at $E = 0$ locates \emph{three} exact twofold degenerate zero-width real
+bound states (Table~\ref{tab:n5-n6-n8}), led by the candidate $\mathrm{SU}(5)$ Toda ground point
+(via the Baxter spectral curve) $(u_3^*, u_1^*) = (8.2674911459, 12.5004737841)$ with
+$\|\Pi_+ - \Pi_-\|_F = 3.33\times 10^{-14}$ and principal-angle deviations
+$1 - \cos\theta_{1,2} \le 2.3\times 10^{-16}$. An independent complex-dilated momentum DVR
+check at $\theta = 0.08$ and $\theta = 0.11$ confirms two eigenvalues pinned at $E = 0$
+across all three states ($|E_0| < 10^{-9}$, $|E_1| \le 1.1\times 10^{-5}$ for State~\#1)
+separated by a clean spectral gap from the nearest decaying Gamow resonance at
+$|E_2| = 7.2712$ (Fig.~\ref{fig:n6-n5}(c), inset).
+
+\subsection{Symmetric sextic triple well (\texorpdfstring{$N = 6$}{N = 6}): exact threefold degeneracies}
+
+For the symmetric sextic triple well
+\begin{equation}\label{eq:H6}
+  H_6 = 2\cosh(\hat{p}) + \hat{x}^6 - u_4 \hat{x}^4 + u_2 \hat{x}^2,
+\end{equation}
+Eq.~\eqref{eq:mom-ode} is the sixth-order self-adjoint ODE
+\begin{equation}\label{eq:ode6}
+  \tilde\psi^{(6)} + u_4\tilde\psi^{(4)} + u_2\tilde\psi'' - \bigl(2\cosh(p) - E\bigr)\tilde\psi = 0,
+\end{equation}
+whose decaying subspace $V_+(E, u_4, u_2)$ is a Lagrangian $3$-plane in $\LGr(3, 6)$.
+In general, for any even order $N = 2m$, $\dim\LGr(m, 2m) = m(m+1)/2$, and a balanced
+$m$-fold degeneracy splitting into $m_e = \lceil m/2\rceil$ even and $m_o = \lfloor m/2\rfloor$
+odd states requires $V_+ = L_e \oplus L_o$ where $L_e \subset E_{\mathrm{even}} \cong \R^m$
+ranges over the Grassmannian $\operatorname{Gr}(m_e, m)$ ($\dim = m_e m_o$) while
+$L_o = L_e^{\perp_{\omega_{2m}}} \cap E_{\mathrm{odd}}$ is uniquely fixed by Lagrangian
+orthogonality. The generic codimension inside $\LGr(m, 2m)$ is therefore
+$m(m+1)/2 - m_e m_o$ (matching parity-block von~Neumann--Wigner real-symmetric matrix
+counting~\cite{vonNeumannWigner1929b}), which exceeds the $m$ available parameters
+$(E, u_{2m-2}, \dots, u_2)$ of symmetric $W_{2m}$ by the exact codimension excess
+\begin{equation}\label{eq:codim-excess}
+  \Delta_{\mathrm{codim}}(m) = \frac{m(m-1)}{2} - m_e m_o = \left\lfloor\frac{m}{2}\right\rfloor\left\lfloor\frac{m-1}{2}\right\rfloor.
+\end{equation}
+At $N = 4$ ($m = 2$), $\Delta_{\mathrm{codim}}(2) = 0$ (generic codimension $2$ in $2$
+parameters). At $N = 6$ ($m = 3$), $\Delta_{\mathrm{codim}}(3) = 1$ (generic codimension
+$6 - 2 = 4$ in $3$ parameters): generic threefold degeneracies would not occur in
+$(E, u_4, u_2)$ (whereas twofold parity-breaking curves $E_0^{(+)} = E_0^{(-)}$ have
+codimension $1$ in $(u_4, u_2)$).
+
+Consistent with the integrability of the underlying $\mathrm{SU}(6)$ periodic Toda chain,
+the effective codimension collapses from $4$ to $3$. Solving the gauge-invariant commutation
+condition $B = M_e M_o^\top = 0$ of Theorem~\ref{thm:wronskian}(4) via $6$-th order QR
+backward shooting ($p_{\max} = 12$, verified at $p_{\max} = 13$) yields \emph{two exact
+$15$--$16$-digit threefold degeneracies} $E_0^{(+)} = E_0^{(-)} = E_1^{(+)}$
+(Table~\ref{tab:n5-n6-n8}):
+\begin{itemize}
+  \item \emph{Triple Point~\#1 (candidate $\mathrm{SU}(6)$ ground via Baxter curve):}
+    $(u_4^*, u_2^*, E^*) = (9.962753437334, 23.190088155428, 7.291077186108)$ with
+    $\|B\|_F = 8.02\times 10^{-16}$, symplectic residual $6.1\times 10^{-15}$, and singular
+    values $\sigma(M_o) = (1, 7.6\times 10^{-16}, 1.3\times 10^{-17})$ (two even null
+    vectors) and $\sigma(M_e) = (1, 1, 1.8\times 10^{-16})$ (one odd null vector).
+  \item \emph{Triple Point~\#2 (excited):}
+    $(u_4^*, u_2^*, E^*) = (13.628850427536, 44.614752148133, 10.300058014153)$ with
+    $\|B\|_F = 2.12\times 10^{-15}$, $\sigma(M_o) = (1, 2.1\times 10^{-15}, 1.1\times 10^{-16})$,
+    and $\sigma(M_e) = (1, 1, 1.6\times 10^{-16})$.
+\end{itemize}
+Parallel-transporting the ground even eigenvector of $H_6$ around a radius-$10^{-4}$ loop
+in the $(u_4, u_2)$ plane centered on each triple point (Fig.~\ref{fig:n6-n5}(a)) returns an
+exact real-symmetric Berry-phase holonomy of $-1.000000$ (Berry phase $\pi$~\cite{Berry1984},
+minimum ring gaps $1.25\times 10^{-4}$ and $6.33\times 10^{-5}$), certifying topologically
+that an exact $E_0^{(+)} = E_1^{(+)}$ conical intersection lies inside each loop, while
+$\sigma_3(M_e) \sim 2\times 10^{-16}$ confirms to $16$ digits that $E_0^{(-)}$ passes through
+the same point (cross-checked to $< 10^{-5}$ by independent momentum DVR).
+
+At Triple Point~\#1, the sextic potential $W_6(x)$ forms three deep wells separated by
+barriers at $x_b = \pm 1.2267$ with outer minima at $x = \pm 2.2665$. Forming the
+Proposition~\ref{prop:localization}(2) triplet and partitioning the probability density
+continuously at the exact barrier cut points $x = \pm x_b$ (so $P_L + P_C + P_R = 100.0000\%$
+identically) yields three mutually orthogonal stationary single-well eigenstates
+(Fig.~\ref{fig:n6-n5}(b)): center state $\psi_C$ ($P_C = 99.6089\%$, $P_L = P_R = 0.1955\%$)
+and chiral outer-well states $\psi_{L/R}$ ($P_{L/R} = 98.8299\%$, $P_C = 1.1700\%$,
+opposite-well leakage $1.01\times 10^{-6} = 0.0001\%$), freezing triple-well tunneling
+identically for all $t$.
+
+\subsection{Symmetric octic quadruple well (\texorpdfstring{$N = 8$}{N = 8}): exact fourfold ground-state degeneracy}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{fig3_n8_fourfold_degeneracy.pdf}
+  \caption{\textbf{Symmetric octic quadruple well $H_8 = 2\cosh(\hat{p}) + \hat{x}^8 - u_6\hat{x}^6 + u_4\hat{x}^4 - u_2\hat{x}^2$ ($\hbar = 1$): exact fourfold ground-state degeneracy.}
+  \textbf{(a)}~Even-sector gap $\log_{10}(E_1^{(+)} - E_0^{(+)})$ and \textbf{(b)}~odd-sector gap $\log_{10}(E_1^{(-)} - E_0^{(-)})$ on the identical $(u_4, u_2)$ plane at fixed $u_6 = u_6^* = 13.338834$: \emph{both} parity cones pinch to zero at the exact same point $(u_4^*, u_2^*) = (53.150385, 64.093548)$ (star), returning dual real-symmetric Berry holonomies $-1.000000$ in both sectors simultaneously.
+  \textbf{(c)}~Four mutually orthogonal stationary single-well Wannier eigenstates $|\psi_1|^2,\dots,|\psi_4|^2$ localized in the four wells of $W_8(x)$ (dashed; barriers at $x = 0, \pm 1.761$) with exact well probabilities $94.98\%, 98.68\%, 98.68\%, 94.98\%$.}
+  \label{fig:n8}
+\end{figure*}
+
+To test whether the Toda codimension collapse persists beyond codimension excess $1$, we
+extend the momentum-ODE framework to the symmetric octic quadruple well
+\begin{equation}\label{eq:H8}
+  H_8 = 2\cosh(\hat{p}) + \hat{x}^8 - u_6\hat{x}^6 + u_4\hat{x}^4 - u_2\hat{x}^2,
+\end{equation}
+whose momentum-space representation is the self-adjoint eighth-order ODE
+\begin{equation}\label{eq:ode8}
+  \tilde\psi^{(8)} + u_6\tilde\psi^{(6)} + u_4\tilde\psi^{(4)} + u_2\tilde\psi'' + \bigl(2\cosh(p) - E\bigr)\tilde\psi = 0.
+\end{equation}
+Here $V_+ \in \LGr(4, 8)$ ($\dim = 10$), and by~\eqref{eq:codim-excess} a balanced
+$2\text{ even} + 2\text{ odd}$ fourfold degeneracy has generic codimension
+$10 - \dim\operatorname{Gr}(2, 4) = 10 - 4 = 6$—a \emph{codimension excess of $2$} inside
+the $4$-parameter symmetric family $(E, u_6, u_4, u_2)$.
+
+Solving the $4\times 4$ gauge-invariant commutation condition $B = M_e M_o^\top = 0$ of
+Theorem~\ref{thm:wronskian}(4) via $8$-th order QR backward shooting ($p_{\max} = 13.5$,
+cross-checked at $p_{\max} = 14.5$) reveals that—consistent with $\mathrm{SU}(8)$ periodic
+Toda integrability—the effective codimension collapses by $2$ ($6 \to 4$), isolating an
+\emph{exact fourfold ground-state degeneracy} $E_0^{(+)} = E_0^{(-)} = E_1^{(+)} = E_1^{(-)}$
+(Table~\ref{tab:n5-n6-n8}):
+\begin{equation}\label{eq:n8-star}
+  \begin{aligned}
+    u_6^* &= 13.3388335488, & u_4^* &= 53.1503853056,\\
+    u_2^* &= 64.0935476933, & E^* &= -11.2390884090,
+  \end{aligned}
+\end{equation}
+with $\|B\|_F = 2.77\times 10^{-11}$, $8\mathrm{D}$ symplectic Lagrangian invariant
+$\max_{ij}|(U^\top J_8 U)_{ij}| = 5.55\times 10^{-15}$, and singular values
+$\sigma(M_o) = (1, 1, 2.58\times 10^{-11}, 2.05\times 10^{-14})$ (two even null vectors) and
+$\sigma(M_e) = (1, 1, 1.01\times 10^{-11}, 3.69\times 10^{-14})$ (two odd null vectors).
+Notice that $u_6^* = 13.3388335488$ sits directly on the linear $\mathrm{SU}(N)$ periodic
+Toda ground-state sequence of Table~\ref{tab:taxonomy}.
+
+Two completely independent cross-checks in the harmonic-oscillator Hermite position basis
+($M = 100, \omega = 1.8$) confirm~\eqref{eq:n8-star} without relying on ODE shooting:
+\begin{enumerate}
+  \item \emph{Fourfold eigenvalue agreement:} all four lowest eigenvalues ($E_0^{(+)}, E_1^{(+)}, E_0^{(-)}, E_1^{(-)}$)
+    coincide within total spread $3.13\times 10^{-8}$ and agree with $E^*$ to
+    $3.02\times 10^{-8}$, separated by a clean spectral gap $15.35$ from the next excited level.
+  \item \emph{Dual-sector Berry holonomy:} fixing $u_6 = u_6^*$ and parallel-transporting
+    \emph{both} the ground even eigenvector and the ground odd eigenvector around a
+    radius-$10^{-3}$ circle centered at $(u_4^*, u_2^*)$ returns exact real-symmetric Berry
+    holonomy $-1.000000$ in the even sector (minimum ring gap $8.28\times 10^{-4}$,
+    Fig.~\ref{fig:n8}(a)) \emph{and} $-1.000000$ in the odd sector (minimum ring gap
+    $7.54\times 10^{-4}$, Fig.~\ref{fig:n8}(b)), topologically certifying both parity cones
+    inside the disk while $\|B\|_F = 2.8\times 10^{-11}$ and the $3.1\times 10^{-8}$ Hermite
+    spread confirm their coincidence.
+\end{enumerate}
+At $(u_6^*, u_4^*, u_2^*)$, the octic potential $W_8(x)$ forms four deep wells (minima at
+$x = \pm 0.9242, \pm 2.4593$, barriers at $x = 0$ and $x_b = \pm 1.7612$). Diagonalizing
+$\Pi_E \hat{x} \Pi_E$ per Proposition~\ref{prop:localization}(3) yields four mutually
+orthogonal stationary Wannier eigenstates centered at $x = \pm 2.2232, \pm 0.8666$
+(Fig.~\ref{fig:n8}(c)) with exact continuous-cut well probabilities $94.9815\%$ in the outer
+wells ($5.0162\%$ adjacent inner well, $0.0023\%$ far inner well, $4.1\times 10^{-8}$
+opposite outer well) and $98.6802\%$ in the inner wells ($0.8393\%$ adjacent inner well,
+$0.4799\%$ adjacent outer well, $6.9\times 10^{-6}$ far outer well), summing to $100.0000\%$
+for every state and freezing quadruple-well tunneling identically for all $t$.
+
+\begin{table}[t]
+\centering
+\caption{Higher-order complete-matching states: three twofold zero-width real bound states ($E = 0$) at $N = 5$, two threefold degeneracies ($E_0^{(+)} = E_0^{(-)} = E_1^{(+)}$) at $N = 6$ ($p_{\max} = 13$), and the exact fourfold ground-state degeneracy ($E_0^{(\pm)} = E_1^{(\pm)}$) at $N = 8$ ($p_{\max} = 14.5$). Column \textsf{Res.}\ reports $\|\Pi_+ - \Pi_-\|_F$ ($N = 5$) and $\|B\|_F$ ($N = 6, 8$).}
+\label{tab:n5-n6-n8}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+$N$ & State & Parameters & $E^*$ & Res. & Berry \\
+\midrule
+$5$ & Bound~\#1 & $(8.267491,\,12.500474)$ & $0$ & $3.3{\times}10^{-14}$ & --- \\
+$5$ & Bound~\#2 & $(10.812654,\,15.063814)$ & $0$ & $7.5{\times}10^{-14}$ & --- \\
+$5$ & Bound~\#3 & $(12.319638,\,32.867630)$ & $0$ & $2.3{\times}10^{-15}$ & --- \\
+\midrule
+$6$ & 3-fold~\#1 & $(9.962753,\,23.190088)$ & $7.291077$ & $8.0{\times}10^{-16}$ & $-1.000$ \\
+$6$ & 3-fold~\#2 & $(13.628850,\,44.614752)$ & $10.300058$ & $2.1{\times}10^{-15}$ & $-1.000$ \\
+\midrule
+$8$ & 4-fold & $(13.339,\,53.150,\,64.094)$ & $-11.239088$ & $2.8{\times}10^{-11}$ & $(-1,-1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Difference-Equation Exact WKB, Borel Singularity Flip, and Universal \texorpdfstring{$4N$}{4N} Chebyshev Laws}\label{sec:wkb}
+% ============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{fig4_wkb_borel_and_chebyshev_actions.pdf}
+  \caption{\textbf{Exact WKB sharpening, Borel singularity flip, and universal $4N$ Chebyshev action conservation laws.}
+  \textbf{(a)}~Half-integer quantization error $|\Phi/\pi - (k - \frac{1}{2})|$ across all seven $n = 0, 1$ $N = 4$ crossings ($n = 0, k = 1\text{--}4$ and $n = 1, k = 1\text{--}3$): adding the direct difference-equation $O(\hbar^2)$ term $\Phi_2$ (navy) reduces the leading WKB error (amber) by $4.1\times$--$159\times$.
+  \textbf{(b)}~Diagonal Pad\'e poles in the Borel plane for the order-$18$ ($K=18$) $H_4$ perturbative series: at $u = 2$ (crimson circles) the leading pole sits on the positive real axis at $+2.743$ matching the barrier bion $+2S_{\mathrm{inst}} = +2.751$; at $u_*^{(1)}$ (navy squares) the leading pole flips to the negative real axis at $-4.562$ matching $-S_{\mathrm{loop}} = -4.575$, yielding a $1.35\times 10^9\times$ conformal resummation gain.
+  \textbf{(c)}~Exact classical actions $2\operatorname{Re}S_{\mathrm{inst}}(u)$ and $S_{\mathrm{loop}}(u)$ for $N = 4$: at the Chebyshev turning-point collision threshold $u = 4$, $2S_{\mathrm{inst}}(u)$ branches into the complex plane and $S_{\mathrm{loop}}(u)$ detaches, obeying $2S_{\mathrm{inst}}(4) + S_{\mathrm{loop}}(4) = 16$ ($9.3726 + 6.6274$); inset: universal $4N$ rational conservation sums across $N = 4$ ($16$), $N = 6$ ($24$), and $N = 8$ ($32$), split into instanton (crimson) and complex-loop (navy) totals.}
+  \label{fig:wkb-borel}
+\end{figure*}
+
+\subsection{Direct difference-equation \texorpdfstring{$O(\hbar^2)$}{O(hbar\textasciicircum 2)} WKB quantization}
+
+Why do tunneling splittings oscillate and vanish in $H_4$ despite $W_4(x)$ being purely
+real? Because the imaginary-momentum dispersion $2\cosh(i\theta) = 2\cos\theta \ge -2$ has
+finite real bandwidth $4$, whenever the central barrier height satisfies $W_4(x) - E > 2$
+(which opens classically at $u = 4$), the tunneling momentum turns \emph{complex}:
+\begin{equation}\label{eq:complex-p}
+  p(x) = i\pi \pm \phi(x), \qquad \phi(x) := \operatorname{arccosh}\!\left(\frac{W_4(x) - E}{2}\right).
+\end{equation}
+The two conjugate complex instantons carry opposite real phases $\pm \Phi_{\mathrm{WKB}}/\hbar$,
+whose destructive interference $\cos(\Phi_{\mathrm{WKB}}/\hbar) = 0$ predicts exact parity
+crossings whenever $\Phi_{\mathrm{WKB}}/(\pi\hbar) \in \Z_{\ge 1} - \tfrac{1}{2}$.
+
+Building on exact WKB analysis for differential and finite-difference
+operators~\cite{Voros1983,DelabaereDillingerPham1997,KashaniPoor2016,CodesidoMarino2018,ItoMarinoShu2019,GrassiGuMarino2020},
+we derive the $O(\hbar^2)$ phase correction directly from~\eqref{eq:pos-shift}. Substituting
+$\psi(x) = \exp\!\bigl(\frac{i}{\hbar}\int P(x;\hbar)\,dx\bigr)$ with
+$P = P_0 + \hbar P_1 + \hbar^2 P_2 + \cdots$ into
+$e^{\frac{i}{\hbar}\int_x^{x+i\hbar} P} + e^{\frac{i}{\hbar}\int_x^{x-i\hbar} P} = E - W(x)$
+gives at leading order $2\cosh P_0 = E - W(x)$, at $O(\hbar)$ the total derivative
+$P_1 = \frac{i}{2}\frac{d}{dx}\ln(\sinh P_0)$, and at $O(\hbar^2)$
+$P_2 = -\frac{1}{12}P_0'' - \frac{1}{4}\frac{P_0''}{\sinh^2 P_0} + \frac{3}{8}\frac{(P_0')^2\cosh P_0}{\sinh^3 P_0}$,
+which reduces modulo exact $x$-derivatives ($\partial_x(\cdots)$) to
+\begin{equation}\label{eq:P2-exact}
+  \begin{aligned}
+    P_2(x) &\equiv -\frac{1}{8}\frac{(P_0')^2 \cosh P_0}{\sinh^3 P_0}\\
+           &\equiv -\frac{1}{12}\frac{\partial^2}{\partial E^2}\Bigl(W''(x)\,\sinh P_0(x; E)\Bigr)
+           \pmod{\partial_x(\cdots)},
+  \end{aligned}
+\end{equation}
+since the first congruence removes $\partial_x\bigl(-\frac{1}{12}P_0' - \frac{1}{4}P_0'/\sinh^2 P_0\bigr)$
+while $-\frac{1}{12}\partial_E^2(W''\sinh P_0) = \frac{1}{48}W''/\sinh^3 P_0 = -\frac{1}{24}\partial_x(P_0'/\sinh^2 P_0) - \frac{1}{8}(P_0')^2\cosh P_0/\sinh^3 P_0$.
+In WKB period integrals $\frac{1}{2}\oint_\gamma P\,dx$ around a closed cycle encircling the
+branch cut, the single-valued exact derivatives $\partial_x(P_0'/\sinh^2 P_0)$ vanish identically,
+and pulling $\partial_E^2$ outside the contour allows collapsing the cycle onto the real segment
+without turning-point endpoint singularities. Calibrating the prefactor
+independently on $H_2 = 2\cosh\hat{p} + \hat{x}^2$ at $\hbar = 0.1$ ($E_0 = 2.1006211650$)
+via $c_2 = (\pi\hbar - I_0(E_0))/\bigl(\hbar^2\partial_E^2 \int_{-x_t}^{x_t} 4\sinh P_0\,dx\bigr)$
+(where $I_0(E) = 2\int_{-x_t}^{x_t}\operatorname{arccosh}((E - x^2)/2)\,dx$, $x_t = \sqrt{E-2}$)
+yields $c_2 = -0.08333991$ against the exact value $-1/12 = -0.08333333$ (difference
+$6.58\times 10^{-6}$, consistent with the next-order $O(\hbar^4)$ WKB term entering $c_2$ at
+$O(\hbar^2)$).
+
+In the deep-barrier sector of $H_4$ ($x \in [-x_{\mathrm{in}}, x_{\mathrm{in}}]$ where
+$W_4(x) - E > 2$), substituting $P_0 = i\pi + \phi$ gives $\sinh P_0 = -\sinh\phi$,
+uniquely flipping the $-\frac{1}{12}$ prefactor of~\eqref{eq:P2-exact} to $+\frac{1}{12}$
+and yielding the leading and $O(\hbar^2)$ interference phases
+\begin{align}
+  \Phi_0(u, E) &= \int_{-x_{\mathrm{in}}}^{x_{\mathrm{in}}} \phi(x; E)\,dx,\label{eq:phi0}\\
+  \Phi_2(u, E) &= \frac{1}{12}\frac{\partial^2}{\partial E^2}
+  \int_{-x_{\mathrm{in}}}^{x_{\mathrm{in}}} W_4''(x)\,\sinh\phi(x; E)\,dx.\label{eq:phi2}
+\end{align}
+Table~\ref{tab:wkb} and Fig.~\ref{fig:wkb-borel}(a) evaluate $\Phi_0$ and
+$\Phi_0 + \hbar^2\Phi_2$ (reducing to $\Phi_0 + \Phi_2$ at $\hbar = 1$) at all seven
+Pl\"ucker-exact ground ($n = 0$) and excited ($n = 1$) crossings:
+$\Phi_2$ sharpens every crossing, reducing the half-integer quantization error by
+$5.5\times$--$27.4\times$ on the ground branch and up to $159.2\times$ on the excited branch.
+
+\begin{table}[t]
+\centering
+\caption{Direct difference-equation $O(\hbar^2)$ WKB sharpening of the deep-barrier interference phase across all seven $n = 0, 1$ $N = 4$ crossings ($\hbar = 1$).}
+\label{tab:wkb}
+\scriptsize
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(n, k)$ & Target & $\Phi_0/\pi$ & $(\Phi_0{+}\Phi_2)/\pi$ & Err $O(\hbar^2)$ & Gain \\
+\midrule
+$(0, 1)$ & $0.5$ & $0.508911$ & $0.499675$ & $3.25{\times}10^{-4}$ & $27.4\times$ \\
+$(0, 2)$ & $1.5$ & $1.493727$ & $1.498853$ & $1.15{\times}10^{-3}$ & $5.5\times$ \\
+$(0, 3)$ & $2.5$ & $2.484422$ & $2.498443$ & $1.56{\times}10^{-3}$ & $10.0\times$ \\
+$(0, 4)$ & $3.5$ & $3.477671$ & $3.498116$ & $1.88{\times}10^{-3}$ & $11.8\times$ \\
+\midrule
+$(1, 1)$ & $0.5$ & $0.523063$ & $0.500683$ & $6.83{\times}10^{-4}$ & $33.7\times$ \\
+$(1, 2)$ & $1.5$ & $1.508497$ & $1.499947$ & $5.34{\times}10^{-5}$ & $159.2\times$ \\
+$(1, 3)$ & $2.5$ & $2.500853$ & $2.499793$ & $2.07{\times}10^{-4}$ & $4.1\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Borel singularity flip and conformal Pad\'e resummation}
+
+The transition from shallow real tunneling ($u < 4$) to deep complex-instanton interference
+($u > 4$) leaves a sharp signature in the large-order Rayleigh--Schr\"odinger perturbation
+series $E(\hbar) = (2 - u^2/4) + \sum_{k\ge 0} a_k(u)\hbar^{k+1}$ expanded around one
+classical well $x_0 = \sqrt{u/2}$~\cite{BenderWu1969,ZinnJustinJentschura2004,DunneUnsal2014}.
+Denoting the single-barrier instanton action by
+$S_{\mathrm{inst}}(u) = -i\int_{\mathrm{barrier}} p(x)\,dx$ (reducing to
+$\int_{\mathrm{barrier}}|p(x)|\,dx$ for $u \le 4$ and turning complex for $u > 4$),
+the two-instanton barrier bion action by $S_{\mathrm{bion}}(u) := 2 S_{\mathrm{inst}}(u)$,
+and the positive complex-momentum loop action by
+$S_{\mathrm{loop}}(u) = -i\oint_{p:0\to 2\pi i} x(p)\,dp = \oint_{\theta:0\to 2\pi} x(i\theta)\,d\theta$,
+we compute coefficients up to order $K = 20$ ($a_0,\dots,a_{20}$) in $55$-digit arithmetic and probe the Borel transform
+$\mathcal{B}(z) = \sum_k (a_k/k!) z^k$ via diagonal Pad\'e approximants
+(Fig.~\ref{fig:wkb-borel}(b)):
+\begin{itemize}
+  \item At $u = 2.0$ (shallow double well), all perturbative terms $a_1,\dots,a_{18}$ are
+    negative (non-Borel-summable along $\R_+$), and parameter-free diagonal Pad\'e locks onto
+    the positive-real barrier bion at $S_{\mathrm{lead}} = +2.7434$ (exact
+    $S_{\mathrm{bion}}(2) = 2S_{\mathrm{inst}}(2) = +2.7508$, $0.27\%$ discrepancy).
+  \item At $u = 4.0$ (collision threshold), the signs of $a_1,\dots,a_{18}$ turn strictly alternating ($+-+-\cdots$) as the
+    newly detached negative-real complex-momentum loop ($-S_{\mathrm{loop}}(4) = -6.6274$,
+    leading Pad\'e pole near $-6.40$ with automated order-stability inconclusive at the
+    collision threshold) overtakes the barrier bion ($+2S_{\mathrm{inst}}(4) = +9.3726$).
+  \item At the exact crossing $u_*^{(1)} = 6.562461$, the \emph{leading} Borel singularity
+    closest to the origin has flipped to the negative real axis at $S_{\mathrm{lead}} = -4.5618$
+    (exact $-S_{\mathrm{loop}}(u_*^{(1)}) = -4.5753$, $0.29\%$). Because subleading
+    positive-real-part barrier-bion singularities ($2S_{\mathrm{inst}}(E_{\mathrm{cl}}) = 17.60 \pm 7.76i$
+    at $E_{\mathrm{cl}} = -8.766$, shifting to $2\operatorname{Re}S_{\mathrm{inst}}(E_*^{(1)}) \approx 11.34$
+    and scale $e^{-11.344} \approx 1.18\times 10^{-5}$ at $E_*^{(1)} = -4.727$)
+    persist in the right half-plane, the series is \emph{not} strictly Borel-summable along
+    $\R_+$; rather, dominance of $-S_{\mathrm{loop}} < 0$ makes the truncated series
+    alternating and amenable to conformal Pad\'e resummation down to the subleading bion scale.
+\end{itemize}
+Applying the conformal Borel--Pad\'e map $z(w) = -4 S_{\mathrm{lead}} w/(1-w)^2$~\cite{CostinDunne2020}
+at $u_*^{(1)}$ reduces the divergent order-$18$ ($K=18$) partial sum ($-34{,}625.68$, error
+$3.46\times 10^4$) to $E_{\mathrm{resum}} = -4.727078$ versus $E_*^{(1)} = -4.727104$---a
+$1.35\times 10^9\times$ error reduction with residual $-2.561\times 10^{-5}$. Tracking
+convergence across truncation orders $K = 14, 16, 18, 20$ using the exact leading cut
+$S_{\mathrm{real}} = -S_{\mathrm{loop}}(u_*^{(1)}) = -4.5753$ yields
+$E_*^{(1)} - E_{\mathrm{resum}} = +1.76\times 10^{-4}$, $-4.93\times 10^{-5}$,
+$-2.51\times 10^{-5}$, and $+9.72\times 10^{-7}$. Because the positive-real-part bion
+singularities map strictly inside the conformal unit disk ($|w(2S_{\mathrm{inst}})| \approx 0.40 < 1$),
+conformal Pad\'e approximants exhibit $O(10^{-5})$ order-to-order variation around
+$K = 16\text{--}18$ (and drop to $+9.72\times 10^{-7}$ at $K=20$), showing that the $K=18$
+residual is an order-of-magnitude heuristic consistent with the subleading barrier scale
+$e^{-2\operatorname{Re}S_{\mathrm{inst}}(E_*^{(1)})} \approx 1.18\times 10^{-5}$ rather than a
+converged isolated bion shift; isolating the exact bion amplitude requires full resurgent
+trans-series continuation~\cite{ZinnJustinJentschura2004,DunneUnsal2014}.
+
+\subsection{Universal \texorpdfstring{$4N$}{4N} Chebyshev action conservation laws}
+
+\begin{proposition}[Universal $4N$ Chebyshev Action Conservation]\label{prop:chebyshev}
+At the unique equal-depth shallow-to-deep bifurcation where the classical barrier height
+equals the hyperbolic kinetic bandwidth $\Delta W_N = 4$ (evaluated at the well-bottom energy
+$E = W_{\min} + 2$), the shifted potential is the square of a Chebyshev polynomial
+$2T_{N/2}(x/2)$ and all classical instanton and complex-momentum loop actions integrate in
+closed elementary form:
+\begin{enumerate}
+  \item \emph{($N = 4$ at $u = 4$.)} Here $W_4(x) + 4 = (x^2 - 2)^2 = \bigl(2T_2(x/2)\bigr)^2$,
+    giving $S_{\mathrm{bion}}(4) = 2S_{\mathrm{inst}}(4) = 16(2 - \sqrt{2}) \approx 9.372583$
+    and $S_{\mathrm{loop}}(4) = 16(\sqrt{2} - 1) \approx 6.627417$, with the exact rational
+    conservation law
+    \begin{equation}\label{eq:law-n4}
+      2 S_{\mathrm{inst}}(4) + S_{\mathrm{loop}}(4) = 16 = 4N.
+    \end{equation}
+  \item \emph{($N = 6$ at $(u_4, u_2) = (6, 9)$.)} Here
+    $W_6(x) = x^6 - 6x^4 + 9x^2 = (x^3 - 3x)^2 = \bigl(2T_3(x/2)\bigr)^2$ and
+    $W_6(x) - 4 = (x^2 - 1)^2(x^2 - 4)$. The single-barrier instanton action and outer/center
+    complex-momentum loop actions evaluate over $\Z[\sqrt{3}]$ to
+    \begin{equation}\label{eq:n6-actions}
+      \begin{aligned}
+        S_{\mathrm{inst}} &= 6(2\sqrt{3} - 3) \approx 2.784610,\\
+        S_{\mathrm{loop}}^{\mathrm{outer}} &= 12(2 - \sqrt{3}) \approx 3.215390,\\
+        S_{\mathrm{loop}}^{\mathrm{center}} &= 24(2 - \sqrt{3}) \approx 6.430781,
+      \end{aligned}
+    \end{equation}
+    obeying three exact rational conservation laws:
+    \begin{equation}\label{eq:law-n6}
+      \begin{aligned}
+        S_{\mathrm{inst}} + S_{\mathrm{loop}}^{\mathrm{outer}} &= 6,\quad
+        2 S_{\mathrm{inst}} + S_{\mathrm{loop}}^{\mathrm{center}} = 12,\\
+        4 S_{\mathrm{inst}} + 2 S_{\mathrm{loop}}^{\mathrm{outer}} + S_{\mathrm{loop}}^{\mathrm{center}} &= 24 = 4N.
+      \end{aligned}
+    \end{equation}
+  \item \emph{($N = 8$ at $(u_6, u_4, u_2) = (8, 20, 16)$.)} Here
+    $W_8(x) + 4 = (x^4 - 4x^2 + 2)^2 = \bigl(2T_4(x/2)\bigr)^2$ and
+    $W_8(x) = x^2(x^2 - 2)^2(x^2 - 4)$. The center/outer barrier instantons and inner/outer
+    well loops evaluate over $\Z[\sqrt{2}, \cos\frac{\pi}{8}, \sin\frac{\pi}{8}]$ to
+    \begin{equation}\label{eq:n8-actions}
+      \begin{aligned}
+        S_{\mathrm{inst}}^{\mathrm{ctr}} &= 32\bigl(1 - \cos\tfrac{\pi}{8}\bigr) \approx 2.435855,\\
+        S_{\mathrm{inst}}^{\mathrm{out}} &= 16\bigl(\sqrt{2} - \sin\tfrac{\pi}{8} - \cos\tfrac{\pi}{8}\bigr) \approx 1.722410,\\
+        S_{\mathrm{loop}}^{\mathrm{in}} &= 16\bigl(4\cos\tfrac{\pi}{8} - 2 - \sqrt{2}\bigr) \approx 4.500873,\\
+        S_{\mathrm{loop}}^{\mathrm{out}} &= 16\bigl(4\sin\tfrac{\pi}{8} - \sqrt{2}\bigr) \approx 1.864323,
+      \end{aligned}
+    \end{equation}
+    obeying the unique pure-rational conservation law and exact $\Q(\sqrt{2})$ sub-laws:
+    \begin{equation}\label{eq:law-n8}
+      \begin{aligned}
+        4 S_{\mathrm{inst}}^{\mathrm{ctr}} + 4 S_{\mathrm{inst}}^{\mathrm{out}} + 3 S_{\mathrm{loop}}^{\mathrm{in}} + S_{\mathrm{loop}}^{\mathrm{out}} &= 32 = 4N,\\
+        2 S_{\mathrm{inst}}^{\mathrm{ctr}} + S_{\mathrm{loop}}^{\mathrm{in}} &= 32 - 16\sqrt{2},\\
+        4 S_{\mathrm{inst}}^{\mathrm{out}} + S_{\mathrm{loop}}^{\mathrm{in}} + S_{\mathrm{loop}}^{\mathrm{out}} &= 32\sqrt{2} - 32.
+      \end{aligned}
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At the classical well-bottom energy $E = W_{\min} + 2$, the purely imaginary momentum branch
+$p = i\theta$ ($\alpha = \theta/2 \in [0, \pi/2]$) satisfies
+$W_N(x) - W_{\min} = 2 - 2\cos\theta = 4\sin^2\alpha$, which inverts
+$2T_{N/2}(x/2) = \pm 2\sin\alpha$ explicitly in trigonometric roots.
+For $N = 4$, $x_\pm(\alpha) = \sqrt{2 \pm 2\sin\alpha}$ integrates via
+$\sqrt{2 - 2\sin\alpha} = 2\sin(\frac{\pi}{4} - \frac{\alpha}{2})$ and
+$\sqrt{2 + 2\sin\alpha} = 2\cos(\frac{\pi}{4} - \frac{\alpha}{2})$ over $[0, \pi/2]$ to
+$2S_{\mathrm{inst}}(4) = 8\int_0^{\pi/2}\sqrt{2 - 2\sin\alpha}\,d\alpha = 16(2 - \sqrt{2})$
+and $S_{\mathrm{loop}}(4) = 4\int_0^{\pi/2}(\sqrt{2 + 2\sin\alpha} - \sqrt{2 - 2\sin\alpha})\,d\alpha = 16(\sqrt{2} - 1)$,
+summing to $16$.
+For $N = 6$, the three positive roots of $x^3 - 3x = \pm 2\sin\alpha$ are
+$x_-(\alpha) = 2\sin(\alpha/3)$, $x_+(\alpha) = 2\cos(\frac{\pi}{6} + \frac{\alpha}{3})$,
+and $x_{\mathrm{out}}(\alpha) = 2\cos(\frac{\pi}{6} - \frac{\alpha}{3})$; direct integration
+of $2\int_0^{\pi/2}(x_+ - x_-)\,d\alpha$, $4\int_0^{\pi/2}(x_{\mathrm{out}} - x_+)\,d\alpha$,
+and $4\int_0^{\pi/2}(2x_-)\,d\alpha$ yields~\eqref{eq:n6-actions} and~\eqref{eq:law-n6}.
+For $N = 8$, the four positive roots of $x^4 - 4x^2 + 2 = \pm 2\sin\alpha$ are
+$x_a(\alpha) = 2\cos(\frac{3\pi}{8} + \frac{\alpha}{4})$,
+$x_b(\alpha) = 2\cos(\frac{3\pi}{8} - \frac{\alpha}{4})$,
+$x_c(\alpha) = 2\cos(\frac{\pi}{8} + \frac{\alpha}{4})$, and
+$x_d(\alpha) = 2\cos(\frac{\pi}{8} - \frac{\alpha}{4})$. Direct elementary integration of
+$4\int_0^{\pi/2} x_a\,d\alpha$, $2\int_0^{\pi/2}(x_c - x_b)\,d\alpha$,
+$4\int_0^{\pi/2}(x_b - x_a)\,d\alpha$, and $4\int_0^{\pi/2}(x_d - x_c)\,d\alpha$ yields
+\eqref{eq:n8-actions} identically, in which all $\cos\frac{\pi}{8}$, $\sin\frac{\pi}{8}$,
+and $\sqrt{2}$ terms cancel in~\eqref{eq:law-n8}. More generally, for every even $N = 2m$,
+the $m$ positive roots $x_k(\alpha) = 2\cos\phi_k(\alpha)$ of $2T_m(x/2) = \pm 2\sin\alpha$
+partition $\phi \in [0, \pi/2]$ into $m$ contiguous intervals of width $\frac{\pi}{2m}$ with
+$|d\alpha/d\phi| = m$, giving the universal sum
+$4\sum_{k=1}^m \int_0^{\pi/2} x_k(\alpha)\,d\alpha = 4m\int_0^{\pi/2} 2\cos\phi\,d\phi = 8m = 4N$;
+writing each $I_k = \int_0^{\pi/2} x_k\,d\alpha$ as the cumulative sum of alternating barrier
+instanton and well-loop differences yields integer action weights for even $m$ ($N = 4, 8, \dots$)
+and a half-integer weight $\frac{m}{2}$ on $S_{\mathrm{loop}}^{\mathrm{ctr}}$ for odd $m$
+($N = 2, 6, \dots$), reproducing~\eqref{eq:law-n4}, \eqref{eq:law-n6} (where
+$S_{\mathrm{loop}}^{\mathrm{center}} = 2 S_{\mathrm{loop}}^{\mathrm{outer}}$ restores integer
+weights), and~\eqref{eq:law-n8} as special cases of an all-even-$N$ rational $4N$ conservation law.
+\end{proof}
+
+Smooth quadrature confirms~\eqref{eq:law-n4} and~\eqref{eq:law-n6} to $< 10^{-13}$ and
+$40$-digit \texttt{mpmath} quadrature plus PSLQ integer-relation detection recovers
+\eqref{eq:law-n8} uniquely to $< 10^{-38}$ (Fig.~\ref{fig:wkb-borel}(c), inset),
+confirming the universal $4N$ Chebyshev hierarchy ($16, 24, 32$ for $N = 4, 6, 8$).
+
+% ============================================================================
+\section{Discussion and Outlook}\label{sec:discussion}
+% ============================================================================
+
+Rewriting $H_N = 2\cosh(\hat{p}) + W_N(\hat{x})$ on its shift-operator domain as a local
+$N$-th order linear momentum ODE unifies its non-perturbative spectral phenomena through
+complete matching $V_+ = V_-$ of $\lfloor N/2\rfloor$-dimensional decaying subspaces:
+simple spectra at $N = 2$, autonomous zero-tunneling parity breaking and Berry-certified
+diabolical points at $N = 4$, twofold extension-invariant real bound states at $N = 5$, maximal threefold
+degeneracies with three-well stationary localization at $N = 6$, and an exact fourfold
+ground-state degeneracy with dual-sector Berry holonomies $-1$ and four-well Wannier
+localization at $N = 8$.
+
+To maintain strict transparency between formal, analytic, and numerical evidence, we
+separate three verification tiers:
+\begin{enumerate}
+  \item \emph{Machine-checked finite algebra (\texttt{MomentumODEWronskian.lean}, $20$
+    theorems):} compiled with zero custom axioms under Lean~4, formally certifying the
+    finite-dimensional polynomial, matrix, and symbolic-ring identities over $\Z$, $\Z[i]$, and $\Z[\sqrt{3}][i]$
+    (parity Wronskian factorizations for $N = 2, 4, 6$; genuine Lagrangian degeneracy
+    witnesses in $\LGr(2,4)$, $\LGr(3,6)$, $\LGr(4,8)$; ODE-derived $\Lambda^2(\C^4)$
+    compound-matrix flow and Lagrange conservation; projector equivalence
+    $P\Pi P = \Pi \Leftrightarrow B = 0$ with $O(3)/O(4)$ invariance and orthonormal converses;
+    $\omega_6/\omega_8$ skew-symmetry, parity anti-invariance, and ODE conservation (plus the
+    $J_8$ matrix-pairing bridge); $*$-ring localization skeletons; pairwise-distinct root counts
+    ($N = 2, 4, 6$) and universal even/odd imaginary-axis dichotomy; $\mathrm{SU}(4)$ Toda Lax
+    curve, Lax-to-Jacobi bridge, and exact $H_2/H_3$ symmetries; and Chebyshev polynomial
+    factorizations and symbolic radical eliminations for $N = 4, 6, 8$).
+  \item \emph{Analytic proofs in this manuscript:} even-$N$ essential self-adjointness,
+    domain separation, compact resolvent, and odd-$N$ $(1,1)$ deficiency indices;
+    Levinson--Fedoryuk $L$-diagonalization asymptotics; Hilbert-space unitary evolution;
+    direct $O(\hbar^2)$ difference-equation WKB expansion; and elementary trigonometric
+    integration proving the universal all-even-$N$ $4N$ Chebyshev law in
+    Proposition~\ref{prop:chebyshev}.
+  \item \emph{Standalone numerical suite (\texttt{verify\_paper.py}, $152$ checks in
+    $\approx 30\,\mathrm{s}$ on CPU, zero warnings):} reproduces every eigenvalue, Wronskian
+    residual, complex-shift eigenfunction residual, unitary evolution trace, $\mathrm{SU}(3)$
+    and $\mathrm{SU}(4)$ Toda comparison (including $|H_3^{\mathrm{Toda}}|$), Berry holonomy,
+    $N = 6$ and $N = 8$ codimension collapses, conformal Borel--Pad\'e convergence, and
+    $40$-digit Chebyshev PSLQ verification.
+\end{enumerate}
+
+Two open mathematical problems stand out. First, while direct $\mathrm{SU}(N)$ periodic Toda
+diagonalization is verified here for $N = 3, 4$ and the $N = 5, 6, 8$ complete-matching
+points (including codimension collapses $4 \to 3$ at $N = 6$ and $6 \to 4$ at $N = 8$) are
+established to $11$--$16$ digits by momentum-ODE $B = 0$ shooting, Hermite/DVR cross-checks,
+and Berry holonomies along the extrapolated Toda ground sequence, deriving an all-orders
+analytic proof of the $N \ge 4$ exact WKB / Toda equivalence directly from the Stokes
+graphs of~\eqref{eq:mom-ode} remains open. Second, extending the difference-equation
+recursion~\eqref{eq:P2-exact} to $O(\hbar^{2k})$ and matching against resurgent lateral
+Borel trans-series should isolate subleading multi-instanton bion amplitudes across general
+$N$. Practically, gauge-invariant $B = M_e M_o^\top = 0$ shooting provides an efficient
+$1\mathrm{D}$ ODE route to higher-rank $\mathrm{SU}(N)$ periodic Toda spectra, while the
+autonomous multi-well zero-tunneling states rely solely on finite-bandwidth non-parabolic
+kinetic dispersion competing against polynomial wells, pointing toward static single-well
+trapping in modulated optical lattices and superconducting Bloch-band circuits without
+periodic driving.
+
+\vspace{4pt}
+\noindent\footnotesize\textit{AI-assistance disclosure:} AI-assisted symbolic checking,
+Lean~4 proof engineering, numerical computation, figure generation, and drafting tools were
+used during preparation; all mathematical derivations, citations, Lean theorems, and numerical
+outputs were independently verified by the author.
+
+{\fontsize{7.5pt}{8.4pt}\selectfont
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0.1pt}%
+  \setlength{\parskip}{0pt}%
+}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+}
+
+\end{document}

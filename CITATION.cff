@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this preprint or verification code, please cite the Zenodo record below."
+title: "Momentum-Space Differential Operators for Hyperbolic-Kinetic Quantum Mechanics: Parity-Factored Wronskians, Zero-Tunneling Eigenfunctions, Toda Spectral Bijections, and Higher-Fold Degeneracies"
+authors:
+  - family-names: "Helminen"
+    given-names: "Jouni"
+date-released: "2026-12-08"
+version: "1.0.0"
+doi: "10.5281/zenodo.24972209"
+url: "https://zenodo.org/records/24972209"
