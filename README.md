@@ -1,11 +1,11 @@
 # Momentum-Space Differential Operators for Hyperbolic-Kinetic Quantum Mechanics: Parity-Factored Wronskians, Zero-Tunneling Eigenfunctions, Toda Spectral Bijections, and Higher-Fold Degeneracies
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972209.svg)](https://doi.org/10.5281/zenodo.24972209)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25037077.svg)](https://doi.org/10.5281/zenodo.25037077)
 
 Standalone 11-page preprint, 4 vector figures, 152-check non-circular verification suite (`verify_paper.py`), and zero-Mathlib Lean 4.36.0 finite-algebra certificate (`MomentumODEWronskian.lean`, 20 theorems, zero `sorry`, standard core axioms only).
 
 - **Preprint PDF:** [`main.pdf`](main.pdf)
-- **Zenodo Archive (v1.0.0):** [10.5281/zenodo.24972209](https://zenodo.org/records/24972209) (Concept DOI: `10.5281/zenodo.24972208`)
+- **Zenodo Archive (v1.0.1):** [10.5281/zenodo.25037077](https://zenodo.org/records/25037077) (Concept DOI: `10.5281/zenodo.24972208`)
 
 ## Reproducibility
 

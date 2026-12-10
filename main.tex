@@ -193,9 +193,9 @@ exact WKB analysis, we establish four main sets of results:
   \item \emph{Odd-potential real bound states ($N = 3, 5$) and higher-fold degeneracies
     ($N = 6, 8$) (Section~\ref{sec:higher}).}
     Correctly separating the $L^2(\R_+)$ oscillatory ray $\omega = +i$ via the shift-operator
-    domain yields the $12$-digit $\mathrm{SU}(3)$ Toda match at $N = 3$ and three exact
-    twofold extension-invariant zero-width real bound states at $E = 0$ for $N = 5$ (the
-    finite-time-escape analogue of continuum bound
+    domain yields the $12$-digit $\mathrm{SU}(3)$ Toda match at $N = 3$ and three twofold
+    extension-invariant zero-width real bound-state numerical matches at $E = 0$ for $N = 5$
+    (fast-decay domain $e^{|p|}\tilde\psi \in L^2(\R)$, the finite-time-escape analogue of continuum bound
     states~\cite{vonNeumannWigner1929,FriedrichWintgen1985}). For even $N = 2m$, balanced
     $m$-fold degeneracy inside $\LGr(m, 2m)$ has generic excess codimension
     $\lfloor m/2\rfloor\lfloor(m-1)/2\rfloor$ ($0, 1, 2$ for $N = 4, 6, 8$), which collapses
@@ -768,8 +768,9 @@ shooting of the $2\mathrm{D}$ super-exponentially decaying frame $U \in \C^{5\ti
 $\tilde\psi^{(5)} + u_3\tilde\psi''' + u_1\tilde\psi' - i(2\cosh p - E)\tilde\psi = 0$
 (backward QR integration isolates $V_+$ cleanly because the neutral $\omega = +i$ ray grows
 only sub-exponentially backwards) and minimizing the Frobenius projector difference
-$\|\Pi_+ - \Pi_-\|_F$ at $E = 0$ locates \emph{three} exact twofold degenerate zero-width real
-bound states (Table~\ref{tab:n5-n6-n8}), led by the candidate $\mathrm{SU}(5)$ Toda ground point
+$\|\Pi_+ - \Pi_-\|_F$ at $E = 0$ locates \emph{three} twofold zero-width real bound-state
+numerical matches under the fast-decay condition $e^{|p|}\tilde\psi \in L^2(\R)$
+(Table~\ref{tab:n5-n6-n8}), led by the candidate $\mathrm{SU}(5)$ Toda ground point
 (via the Baxter spectral curve) $(u_3^*, u_1^*) = (8.2674911459, 12.5004737841)$ with
 $\|\Pi_+ - \Pi_-\|_F = 3.33\times 10^{-14}$ and principal-angle deviations
 $1 - \cos\theta_{1,2} \le 2.3\times 10^{-16}$. An independent complex-dilated momentum DVR
@@ -827,10 +828,10 @@ $15$--$16$-digit threefold degeneracies} $E_0^{(+)} = E_0^{(-)} = E_1^{(+)}$
 Parallel-transporting the ground even eigenvector of $H_6$ around a radius-$10^{-4}$ loop
 in the $(u_4, u_2)$ plane centered on each triple point (Fig.~\ref{fig:n6-n5}(a)) returns an
 exact real-symmetric Berry-phase holonomy of $-1.000000$ (Berry phase $\pi$~\cite{Berry1984},
-minimum ring gaps $1.25\times 10^{-4}$ and $6.33\times 10^{-5}$), certifying topologically
-that an exact $E_0^{(+)} = E_1^{(+)}$ conical intersection lies inside each loop, while
-$\sigma_3(M_e) \sim 2\times 10^{-16}$ confirms to $16$ digits that $E_0^{(-)}$ passes through
-the same point (cross-checked to $< 10^{-5}$ by independent momentum DVR).
+minimum ring gaps $1.25\times 10^{-4}$ and $6.33\times 10^{-5}$), topologically certifying
+the even-sector $E_0^{(+)} = E_1^{(+)}$ doublet inside each loop; alignment of the odd level
+$E_0^{(-)}$ is separate numerical evidence ($\sigma_3(M_e) \sim 2\times 10^{-16}$, DVR
+$< 10^{-5}$), not part of that topological check.
 
 At Triple Point~\#1, the sextic potential $W_6(x)$ forms three deep wells separated by
 barriers at $x_b = \pm 1.2267$ with outer minima at $x = \pm 2.2665$. Forming the
@@ -913,7 +914,7 @@ for every state and freezing quadruple-well tunneling identically for all $t$.
 
 \begin{table}[t]
 \centering
-\caption{Higher-order complete-matching states: three twofold zero-width real bound states ($E = 0$) at $N = 5$, two threefold degeneracies ($E_0^{(+)} = E_0^{(-)} = E_1^{(+)}$) at $N = 6$ ($p_{\max} = 13$), and the exact fourfold ground-state degeneracy ($E_0^{(\pm)} = E_1^{(\pm)}$) at $N = 8$ ($p_{\max} = 14.5$). Column \textsf{Res.}\ reports $\|\Pi_+ - \Pi_-\|_F$ ($N = 5$) and $\|B\|_F$ ($N = 6, 8$).}
+\caption{Higher-order complete-matching states: three twofold zero-width numerical matches ($E = 0$, fast-decay condition $e^{|p|}\tilde\psi \in L^2(\R)$) at $N = 5$, two threefold degeneracies ($E_0^{(+)} = E_0^{(-)} = E_1^{(+)}$) at $N = 6$ ($p_{\max} = 13$), and the exact fourfold ground-state degeneracy ($E_0^{(\pm)} = E_1^{(\pm)}$) at $N = 8$ ($p_{\max} = 14.5$). Column \textsf{Res.}\ reports $\|\Pi_+ - \Pi_-\|_F$ ($N = 5$) and $\|B\|_F$ ($N = 6, 8$); \textsf{Berry} detects only the even doublet at $N = 6$ (odd alignment is separate numerical evidence) and both cones at $N = 8$.}
 \label{tab:n5-n6-n8}
 \scriptsize
 \renewcommand{\arraystretch}{1.08}
